@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemulihan Data Ujian — AAS Fisika XII SMAN 78</title>
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#1e40af">
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased bg-slate-50">
+
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-lg">
+
+            <!-- KARTU UTAMA -->
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="bg-blue-800 px-6 py-5 text-white">
+                    <h1 class="text-lg font-extrabold flex items-center gap-2">
+                        <span>&#128260;</span> Pemulihan Data Ujian
+                    </h1>
+                    <p class="text-xs text-blue-100 mt-1">AAS Fisika XII &mdash; SMAN 78 Jakarta</p>
+                </div>
+
+                <div class="p-6 space-y-5">
+
+                    <!-- STATUS AWAL / LOADING -->
+                    <div id="state-loading" class="text-center py-6">
+                        <div class="inline-block w-10 h-10 border-4 border-blue-200 border-t-blue-700 rounded-full animate-spin"></div>
+                        <p class="text-sm text-slate-600 mt-4">Memeriksa data ujian yang tersimpan di perangkat Anda&hellip;</p>
+                    </div>
+
+                    <!-- TIDAK ADA DATA -->
+                    <div id="state-empty" class="hidden text-center py-4">
+                        <div class="text-5xl mb-3">&#9989;</div>
+                        <h2 class="text-base font-bold text-slate-800">Tidak Ada Data Tertinggal</h2>
+                        <p class="text-sm text-slate-500 mt-2">
+                            Semua jawaban Anda sudah tersimpan, atau perangkat ini tidak pernah dipakai untuk mengerjakan ujian AAS Fisika XII.
+                        </p>
+                        <a href="index.html" class="inline-block mt-5 px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition">
+                            Buka AAS Fisika XII
+                        </a>
+                    </div>
+
+                    <!-- ADA DATA — SIAP DIKIRIM -->
+                    <div id="state-found" class="hidden">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="text-3xl">&#128221;</div>
+                            <div>
+                                <h2 class="text-base font-bold text-slate-800">Data ujian ditemukan</h2>
+                                <p class="text-xs text-slate-500">Tersimpan di perangkat ini dan siap dikirim ulang ke Spreadsheet guru.</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl border border-slate-200 bg-slate-50 divide-y divide-slate-200 mb-5">
+                            <div class="flex justify-between px-4 py-3">
+                                <span class="text-xs font-semibold text-slate-500">Nama</span>
+                                <span id="info-name" class="text-sm font-bold text-slate-800 text-right">-</span>
+                            </div>
+                            <div class="flex justify-between px-4 py-3">
+                                <span class="text-xs font-semibold text-slate-500">Kelas</span>
+                                <span id="info-class" class="text-sm font-semibold text-slate-700 text-right">-</span>
+                            </div>
+                            <div class="flex justify-between px-4 py-3">
+                                <span class="text-xs font-semibold text-slate-500">No. Absen</span>
+                                <span id="info-absen" class="text-sm font-semibold text-slate-700 text-right">-</span>
+                            </div>
+                            <div class="flex justify-between px-4 py-3">
+                                <span class="text-xs font-semibold text-slate-500">Nilai</span>
+                                <span id="info-grade" class="text-sm font-bold text-blue-700 text-right">-</span>
+                            </div>
+                            <div class="flex justify-between px-4 py-3">
+                                <span class="text-xs font-semibold text-slate-500">Total Skor</span>
+                                <span id="info-score" class="text-sm font-bold text-blue-700 text-right">-</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-send" class="w-full px-5 py-3 rounded-xl bg-blue-700 text-white font-bold text-sm hover:bg-blue-800 transition shadow-sm">
+                            Kirim Ulang Sekarang
+                        </button>
+                        <p class="text-[11px] text-slate-400 text-center mt-3">
+                            Tekan sekali saja. Proses berjalan otomatis dan aman &mdash; data lama di Spreadsheet tidak akan tertimpa.
+                        </p>
+                    </div>
+
+                    <!-- SEDANG MENGIRIM -->
+                    <div id="state-sending" class="hidden text-center py-6">
+                        <div class="inline-block w-10 h-10 border-4 border-blue-200 border-t-blue-700 rounded-full animate-spin"></div>
+                        <p id="sending-text" class="text-sm text-slate-600 mt-4 font-medium">Mengirim data ke Spreadsheet&hellip;</p>
+                    </div>
+
+                    <!-- BERHASIL -->
+                    <div id="state-done" class="hidden text-center py-4">
+                        <div class="text-5xl mb-3">&#127881;</div>
+                        <h2 class="text-base font-bold text-slate-800">Data Berhasil Dikirim!</h2>
+                        <p class="text-sm text-slate-500 mt-2">
+                            Jawaban Anda telah tersimpan di Spreadsheet guru. Terima kasih.
+                        </p>
+                        <a href="index.html" class="inline-block mt-5 px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition">
+                            Buka AAS Fisika XII
+                        </a>
+                    </div>
+
+                    <!-- GAGAL -->
+                    <div id="state-fail" class="hidden text-center py-4">
+                        <div class="text-5xl mb-3">&#9888;&#65039;</div>
+                        <h2 class="text-base font-bold text-slate-800">Belum Berhasil Mengirim</h2>
+                        <p id="fail-text" class="text-sm text-slate-500 mt-2">
+                            Periksa koneksi internet, lalu coba lagi.
+                        </p>
+                        <button id="btn-retry" class="inline-block mt-5 px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 transition">
+                            Coba Lagi
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="text-center text-[11px] text-slate-400 mt-5">
+                Halaman ini hanya mengirim ulang data yang sudah tersimpan di perangkat Anda. Tidak ada jawaban yang diubah.
+            </p>
+        </div>
+    </main>
+
+    <!-- MODUL APLIKASI (dipakai ulang agar logika verifikasi & antrean identik) -->
+    <script src="js/config.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/modules/spreadsheet.js"></script>
+
+    <script>
+    (function () {
+        "use strict";
+
+        const el = (id) => document.getElementById(id);
+        const show = (id) => {
+            ["state-loading", "state-empty", "state-found", "state-sending", "state-done", "state-fail"]
+                .forEach(s => el(s).classList.add("hidden"));
+            el(id).classList.remove("hidden");
+        };
+
+        // Ambil semua record lokal yang belum terkonfirmasi tersimpan di Spreadsheet.
+        // Sumber: leaderboardRecords + antrean pending.
+        function collectLocalRecords() {
+            const records = [];
+            const seen = new Set();
+            const push = (r) => {
+                if (!r || !r.name || !r.className) return;
+                const key = String(r.name).trim().toLowerCase() + "|||" + String(r.className).trim().toLowerCase() + "|||" + parseInt(r.absen, 10);
+                if (seen.has(key)) return;
+                seen.add(key);
+                records.push(r);
+            };
+
+            try {
+                if (typeof State !== "undefined") {
+                    (State.leaderboardRecords || []).forEach(push);
+                }
+            } catch (e) {}
+            try {
+                if (typeof SpreadsheetService !== "undefined" && SpreadsheetService._getPendingQueue) {
+                    SpreadsheetService._getPendingQueue().forEach(push);
+                }
+            } catch (e) {}
+
+            return records;
+        }
+
+        function renderFound(records) {
+            const first = records[0];
+            el("info-name").textContent = first.name || "-";
+            el("info-class").textContent = first.className || "-";
+            el("info-absen").textContent = first.absen || "-";
+            el("info-grade").textContent = (first.academicGrade !== undefined ? first.academicGrade : "-");
+            el("info-score").textContent = (first.totalScore !== undefined ? Number(first.totalScore).toLocaleString("id-ID") : "-");
+            show("state-found");
+        }
+
+        async function sendAll() {
+            const records = collectLocalRecords();
+            if (records.length === 0) { show("state-empty"); return; }
+
+            show("state-sending");
+            const webhookUrl = localStorage.getItem(CONFIG.STORAGE_KEYS.WEBHOOK) || CONFIG.DEFAULT_WEBHOOK_URL;
+            if (typeof webhookUrl !== "string" || !webhookUrl.trim().startsWith("http")) {
+                el("fail-text").textContent = "Webhook belum dikonfigurasi. Data tetap tersimpan di perangkat ini; hubungi guru untuk mengatur webhook.";
+                show("state-fail");
+                return;
+            }
+
+            let success = 0;
+            let failed = 0;
+
+            for (let i = 0; i < records.length; i++) {
+                el("sending-text").textContent = `Mengirim data ${i + 1} dari ${records.length}\u2026`;
+                try {
+                    const outcome = await SpreadsheetService._sendRecordWithRetry(records[i], webhookUrl);
+                    if (outcome && outcome.sent) {
+                        success++;
+                    } else {
+                        failed++;
+                        SpreadsheetService.enqueuePending(records[i]);
+                    }
+                } catch (e) {
+                    failed++;
+                    SpreadsheetService.enqueuePending(records[i]);
+                }
+            }
+
+            if (failed === 0) {
+                show("state-done");
+            } else if (success > 0) {
+                el("fail-text").textContent = `${success} data berhasil dikirim, ${failed} belum berhasil. Klik "Coba Lagi" untuk mengirim sisanya.`;
+                show("state-fail");
+            } else {
+                el("fail-text").textContent = "Pengiriman belum berhasil. Pastikan internet aktif lalu klik \"Coba Lagi\".";
+                show("state-fail");
+            }
+        }
+
+        function boot() {
+            // Muat state lokal (leaderboard + antrean) dari localStorage
+            try { if (typeof State !== "undefined" && State.load) State.load(); } catch (e) {}
+
+            const records = collectLocalRecords();
+
+            if (records.length === 0) {
+                show("state-empty");
+                return;
+            }
+
+            renderFound(records);
+
+            el("btn-send").addEventListener("click", sendAll);
+            el("btn-retry").addEventListener("click", sendAll);
+
+            // Kirim otomatis setelah 1 detik supaya murid tidak perlu klik apa pun.
+            // (Tombol tetap tersedia bila pengiriman otomatis gagal.)
+            setTimeout(() => { sendAll(); }, 1000);
+        }
+
+        document.addEventListener("DOMContentLoaded", boot);
+    })();
+    </script>
+</body>
+</html>

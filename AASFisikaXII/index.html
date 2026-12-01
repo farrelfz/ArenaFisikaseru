@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAS Fisika XII — Evaluasi Kompetitif Fisika Kemagnetan, Induksi Elektromagnetik & Arus Bolak-Balik | SMAN 78 Jakarta</title>
+    <meta name="description" content="Portal evaluasi pembelajaran Fisika materi Kemagnetan, Induksi Elektromagnetik & Arus Bolak-Balik untuk Kelas XII SMAN 78 Jakarta. Dilengkapi 30 butir soal terkurasi, nilai akademik 0–100, Podium 3 Besar, Top 10 Hall of Fame, dan Peringkat Lengkap Rombel.">
+    <meta name="theme-color" content="#1e40af">
+    <link rel="canonical" href="https://farrelfz.github.io/ArenaFisikaseru/AASFisikaXII/">
+
+    <!-- Open Graph & Twitter Social Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://farrelfz.github.io/ArenaFisikaseru/AASFisikaXII/">
+    <meta property="og:title" content="AAS Fisika XII — Evaluasi Kompetitif Fisika Kemagnetan, Induksi Elektromagnetik & Arus Bolak-Balik SMAN 78">
+    <meta property="og:description" content="Arena kompetisi sains fisika XII (kemagnetan, induksi elektromagnetik & arus bolak-balik) interaktif untuk Kelas XII SMAN 78 Jakarta. Dilengkapi pengacakan ganda, nilai akademik 0–100, dan klasemen publik real-time.">
+    <meta property="og:image" content="https://farrelfz.github.io/ArenaFisikaseru/AASFisikaXII/assets/logo.svg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="AAS Fisika XII — SMAN 78 Jakarta">
+    <meta name="twitter:description" content="Platform evaluasi pembelajaran kompetitif Fisika kelas XII SMAN 78 Jakarta.">
+
+    <!-- Favicon Resmi AAS Fisika XII SMAN 78 -->
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheet Aplikasi -->
+    <link rel="stylesheet" href="css/style.css?v=1.1.0">
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'monospace'],
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- ================================================================= -->
+    <!-- HEADER / TOP NAVIGATION                                           -->
+    <!-- ================================================================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:h-16 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-2 gap-x-3">
+
+            <!-- Identitas Sekolah & Aplikasi (Easter egg 3x klik logo untuk akses Guru) -->
+            <div id="app-header-brand" class="flex items-center gap-2.5 order-1 min-w-0 cursor-pointer select-none" title="AAS Fisika XII SMAN 78">
+                <img id="app-header-logo" src="assets/logo.svg" alt="AAS Fisika XII Logo" class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 drop-shadow-sm transition-transform active:scale-95">
+                <div class="flex flex-col leading-tight min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-bold text-sm text-slate-900 tracking-tight">AAS Fisika XII</span>
+                        <span class="hidden md:inline-block text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">FISIKA XII</span>
+                    </div>
+                    <span class="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate">SMAN 78 Jakarta • Kemagnetan &amp; AC</span>
+                </div>
+            </div>
+
+            <!-- Status Autentikasi Guru (kanan atas, tersembunyi dari siswa) -->
+            <div id="header-teacher-auth-container" class="flex items-center order-2 sm:order-3 shrink-0">
+                <button id="header-btn-login-trigger" type="button" onclick="TeacherAdminModule.openLoginModal()" class="hidden px-2.5 py-1.5 rounded-md bg-white hover:bg-slate-50 border border-slate-300 text-xs font-semibold text-slate-700 items-center gap-1.5 transition shadow-sm" title="Masuk sebagai Guru / Administrator">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-600"></i>
+                    <span class="hidden sm:inline">Login Guru</span>
+                </button>
+                <div id="header-badge-admin-active" class="hidden items-center gap-1.5">
+                    <span class="edu-badge edu-badge-green gap-1">
+                        <i data-lucide="shield-check" class="w-3 h-3"></i>
+                        <span>Admin</span>
+                    </span>
+                    <button type="button" onclick="TeacherAdminModule.logout()" class="p-1.5 rounded-md bg-white hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-500 hover:text-rose-600 transition" title="Keluar dari sesi Administrator">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi & Indikator (baris kedua di ponsel) -->
+            <div class="flex items-center gap-2 sm:gap-3 order-3 sm:order-2 w-full sm:w-auto">
+
+                <!-- Indikator Status Ujian -->
+                <div id="header-exam-status-pill" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 shrink-0">
+                    <span id="header-exam-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="header-exam-status-text">Ujian Buka</span>
+                </div>
+
+                <!-- Indikator Jaringan & Status Sistem (IP disembunyikan dari siswa agar nyaman) -->
+                <div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-mono text-slate-600 shrink-0">
+                    <span id="ip-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span id="ip-status-text" class="font-medium text-slate-700">Sistem Siap</span>
+                    <span id="header-ip-display" class="hidden"></span>
+                </div>
+
+                <!-- Tab Navigasi Utama -->
+                <nav class="flex items-center p-1 rounded-lg bg-slate-100 border border-slate-200 gap-0.5 flex-1 sm:flex-none">
+                    <button id="nav-tab-exam" onclick="App.switchView('exam')" class="px-3 sm:px-3.5 py-1.5 rounded-md text-xs font-bold transition-all bg-blue-800 text-white shadow-sm flex items-center justify-center gap-1.5 flex-1 sm:flex-none">
+                        <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+                        <span>Ujian</span>
+                    </button>
+                    <button id="nav-tab-leaderboard" onclick="App.switchView('leaderboard')" class="px-3 sm:px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 flex-1 sm:flex-none">
+                        <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                        <span>Klasemen</span>
+                        <span id="nav-participant-count" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-bold tabular-nums">0</span>
+                    </button>
+                    <button id="nav-tab-sheet" onclick="App.switchView('sheet')" class="hidden px-3 sm:px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 items-center justify-center gap-1.5 flex-1 sm:flex-none">
+                        <i id="nav-admin-icon" data-lucide="lock" class="w-3.5 h-3.5 text-amber-600"></i>
+                        <span>Panel Guru</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- KONTEN UTAMA                                                      -->
+    <!-- ================================================================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- ============================================================= -->
+        <!-- TAMPILAN 1: PORTAL UJIAN SISWA                                -->
+        <!-- ============================================================= -->
+        <section id="view-exam" class="space-y-6">
+
+            <!-- 1A. LOBI PENDAFTARAN SISWA -->
+            <div id="screen-lobby" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Kiri 7 Kolom: Formulir Pendaftaran -->
+                <div class="lg:col-span-7 edu-card p-6 sm:p-8 space-y-6">
+
+                    <!-- Header Informasi Ujian -->
+                    <div class="space-y-2 border-b border-slate-200 pb-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-800">
+                                Evaluasi Pembelajaran • Kelas XII A – XII C
+                            </span>
+                            <div class="inline-flex items-center gap-1.5 text-[11px] font-mono">
+                                <span id="lobby-sheet-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span id="lobby-sheet-status" class="text-emerald-700 font-medium">Terhubung ke Google Spreadsheet</span>
+                            </div>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                            Kemagnetan, Induksi Elektromagnetik & Arus Bolak-Balik
+                        </h1>
+
+                        <p id="hero-duration-desc" class="text-sm text-slate-600 leading-relaxed">
+                            Instrumen evaluasi kompetitif mata pelajaran <strong>Fisika Kelas XII</strong> terdiri atas
+                            <strong>30 butir soal terkurasi</strong> (pilihan ganda, pilihan ganda kompleks, benar-salah, dan menjodohkan) dengan alokasi waktu <strong>90 Menit (1 Jam 30 Menit)</strong>.
+                            Peringkat ditentukan berdasarkan ketepatan jawaban (nilai 0–100); waktu pengerjaan tidak memengaruhi peringkat.
+                        </p>
+                    </div>
+
+                    <!-- Banner: Ujian Ditutup oleh Guru -->
+                    <div id="exam-closed-banner" class="hidden p-4 rounded-lg bg-rose-50 border border-rose-200 space-y-1.5">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+                            <div class="space-y-0.5">
+                                <div class="text-sm font-bold text-rose-900">Pendaftaran Ujian Sedang Ditutup</div>
+                                <p class="text-xs text-rose-700 leading-relaxed">
+                                    Guru / Administrator utama sedang mengunci akses lembar ujian. Silakan hubungi pengawas ruang untuk informasi pembukaan kembali.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner: Perangkat Terkunci (Satu Siswa Satu Kali Ujian) -->
+                    <div id="ip-locked-banner" class="hidden p-4 rounded-lg bg-amber-50 border border-amber-200 space-y-3">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                            <div class="space-y-1">
+                                <div class="text-sm font-bold text-amber-900">Pengerjaan Ujian Telah Diselesaikan</div>
+                                <p class="text-xs text-amber-800 leading-relaxed">
+                                    Identitas (nama, kelas, dan absen) ini telah tercatat menyelesaikan ujian atas nama
+                                    <strong id="locked-student-name"></strong>
+                                    (<span id="locked-student-class"></span>, Absen <span id="locked-student-absen"></span>)
+                                    dengan total skor <strong id="locked-student-score" class="font-mono"></strong>.
+                                    Setiap siswa hanya diizinkan mengerjakan satu kali.
+                                    <span id="locked-ip-text" class="hidden"></span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                            <button type="button" onclick="ExamModule.openLockedReviewMode()" class="edu-btn-primary px-4 py-2 text-xs flex items-center gap-2">
+                                <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                                <span>Lihat Skor & Pembahasan Soal</span>
+                            </button>
+                            <button type="button" onclick="App.switchView('leaderboard')" class="edu-btn-secondary px-3.5 py-2 text-xs">
+                                Lihat Klasemen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- KISI-KISI & PANDUAN BELAJAR SEBELUM UJIAN DIBUKA -->
+                    <div id="lobby-study-guide-card" class="hidden space-y-6">
+                        <div class="p-4 rounded-xl bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 border border-blue-200 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-800 text-white shadow-sm flex items-center gap-1">
+                                    <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                                    <span>JADWAL RESMI UJIAN</span>
+                                </span>
+                                <span class="text-xs font-mono font-bold text-blue-900 bg-white/90 px-2.5 py-1 rounded border border-blue-300 shadow-sm flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                    <span>Rabu, 06:30 WIB s.d. 16:00 WIB</span>
+                                </span>
+                            </div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Kisi-Kisi Materi & Panduan Belajar Mandiri</h2>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pendaftaran ujian akan <strong>terbuka otomatis setiap hari Rabu pukul 06:30 WIB</strong> dan <strong>tertutup otomatis hari Rabu pukul 16:00 WIB</strong>. Manfaatkan waktu ini untuk mempelajari <strong>4 topik silabus inti (30 butir soal)</strong>, indikator soal, dan formula kunci di bawah ini.
+                            </p>
+                        </div>
+
+                        <!-- 4 Kisi-Kisi Materi Pokok -->
+                        <div class="space-y-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                                <i data-lucide="compass" class="w-3.5 h-3.5 text-blue-700"></i>
+                                <span>4 Materi Pokok & Indikator Soal Evaluasi (30 Butir)</span>
+                            </h3>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                                <!-- Topik -->
+                                <div class="edu-panel p-3.5 space-y-1.5 border-l-4 border-l-blue-600">
+                                    <div class="flex items-center justify-between font-mono">
+                                        <span class="font-bold text-slate-900">1. Kemagnetan</span>
+                                    </div>
+                                    <p class="text-slate-600 leading-relaxed text-[11px]">
+                                        Medan magnet di sekitar kawat berarus dan toroida/solenoida ideal, gaya Lorentz pada muatan dan kawat berarus dalam medan magnet.
+                                    </p>
+                                    <div class="text-[10px] font-mono text-blue-900 font-semibold bg-white p-1.5 rounded border border-slate-200">
+                                        B = μ<sub>0</sub>·N·I / (2πR) | F = B·I·L·sin θ
+                                    </div>
+                                </div>
+                                <!-- Topik -->
+                                <div class="edu-panel p-3.5 space-y-1.5 border-l-4 border-l-indigo-600">
+                                    <div class="flex items-center justify-between font-mono">
+                                        <span class="font-bold text-slate-900">2. Induksi Elektromagnetik</span>
+                                    </div>
+                                    <p class="text-slate-600 leading-relaxed text-[11px]">
+                                        Fluks magnetik yang berubah menimbulkan GGL induksi, arah arus induksi menurut Hukum Lenz, dan grafik Φ–t pada kumparan.
+                                    </p>
+                                    <div class="text-[10px] font-mono text-indigo-900 font-semibold bg-white p-1.5 rounded border border-slate-200">
+                                        ε = −N·ΔΦ/Δt | Φ = B·A·cos θ
+                                    </div>
+                                </div>
+                                <!-- Topik -->
+                                <div class="edu-panel p-3.5 space-y-1.5 border-l-4 border-l-emerald-600">
+                                    <div class="flex items-center justify-between font-mono">
+                                        <span class="font-bold text-slate-900">3. Generator & Motor Listrik</span>
+                                    </div>
+                                    <p class="text-slate-600 leading-relaxed text-[11px]">
+                                        Prinsip generator AC dengan cincin luncur, fungsi komutator (cincin belah) pada motor DC, dan bentuk gelombang keluaran generator.
+                                    </p>
+                                    <div class="text-[10px] font-mono text-emerald-900 font-semibold bg-white p-1.5 rounded border border-slate-200">
+                                        ε = N·B·A·ω·sin ωt
+                                    </div>
+                                </div>
+                                <!-- Topik -->
+                                <div class="edu-panel p-3.5 space-y-1.5 border-l-4 border-l-amber-600">
+                                    <div class="flex items-center justify-between font-mono">
+                                        <span class="font-bold text-slate-900">4. Arus Bolak-Balik (AC)</span>
+                                    </div>
+                                    <p class="text-slate-600 leading-relaxed text-[11px]">
+                                        Rangkaian R, L, dan C murni, impedansi dan faktor daya, daya aktif, diagram fasor tegangan, serta resonansi pada rangkaian seri RLC.
+                                    </p>
+                                    <div class="text-[10px] font-mono text-amber-900 font-semibold bg-white p-1.5 rounded border border-slate-200">
+                                        Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) | f<sub>r</sub> = 1/(2π√(LC))
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tips & Strategi Pengerjaan Ujian -->
+                        <div class="p-3.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs text-amber-900 space-y-1">
+                            <div class="font-bold flex items-center gap-1.5 text-amber-950">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+                                <span>Tips Sukses Ujian Kompetitif AAS Fisika XII:</span>
+                            </div>
+                            <ul class="list-disc list-inside space-y-0.5 text-[11px] text-amber-800 leading-relaxed">
+                                <li>Alokasi waktu total <strong>90 Menit</strong> untuk 30 butir soal (rata-rata 3 menit per butir).</li>
+                                <li>Kerjakan butir soal yang Anda yakini terlebih dahulu, gunakan tombol <strong>Tandai Ragu-Ragu</strong> untuk meninjau kembali nanti.</li>
+                                <li>Gunakan shortcut keyboard <strong>[A]–[E]</strong> untuk memilih opsi pada butir PG dan PGK, dan <strong>[←] / [→]</strong> untuk navigasi cepat.</li>
+                                <li>Siswa dengan 0x pindah tab akan dianugerahi lencana kehormatan <strong>🛡️ JUJUR</strong> di klasemen publik angkatan!</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Formulir Identitas Siswa -->
+                    <form id="exam-start-form" onsubmit="ExamModule.start(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                            <div class="sm:col-span-6 space-y-1.5">
+                                <label for="input-name" class="block text-xs font-bold text-slate-700">
+                                    Nama Lengkap Siswa <span class="text-rose-600">*</span>
+                                </label>
+                                <input id="input-name" type="text" required maxlength="50" placeholder="Sesuai daftar presensi kelas"
+                                    class="edu-input w-full px-3.5 py-2.5 text-sm placeholder:text-slate-400">
+                            </div>
+
+                            <div class="sm:col-span-3 space-y-1.5">
+                                <label for="input-class" class="block text-xs font-bold text-slate-700">
+                                    Kelas <span class="text-rose-600">*</span>
+                                </label>
+                                <select id="input-class" required class="edu-input w-full px-3 py-2.5 text-sm">
+                                    <option value="" disabled selected>Pilih Kelas</option>
+                                    <option value="XII A">XII A</option>
+                                    <option value="XII B">XII B</option>
+                                    <option value="XII C">XII C</option>
+                                </select>
+                            </div>
+
+                            <div class="sm:col-span-3 space-y-1.5">
+                                <label for="input-absen" class="block text-xs font-bold text-slate-700">
+                                    No. Absen <span class="text-rose-600">*</span>
+                                </label>
+                                <input id="input-absen" type="number" required min="1" max="40" placeholder="1 – 40"
+                                    class="edu-input w-full px-3.5 py-2.5 text-sm font-mono tabular-nums placeholder:text-slate-400">
+                            </div>
+                        </div>
+
+                        <!-- Spesifikasi Evaluasi -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                            <div class="edu-panel p-3">
+                                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Jumlah Soal</div>
+                                <div id="spec-total-questions" class="text-sm font-mono font-bold text-slate-900 mt-0.5 tabular-nums">30 Butir</div>
+                            </div>
+                            <div class="edu-panel p-3">
+                                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Alokasi Waktu</div>
+                                <div id="spec-duration" class="text-sm font-mono font-bold text-slate-900 mt-0.5 tabular-nums">90 Menit</div>
+                            </div>
+                            <div class="edu-panel p-3">
+                                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Skala Nilai</div>
+                                <div id="spec-base-points" class="text-sm font-mono font-bold text-slate-900 mt-0.5 tabular-nums">3,3/Soal</div>
+                            </div>
+                            <div class="edu-panel p-3">
+                                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Nilai Maksimum</div>
+                                <div id="spec-max-bonus" class="text-sm font-mono font-bold text-emerald-700 mt-0.5 tabular-nums">Maks 100,0</div>
+                            </div>
+                        </div>
+
+                        <!-- Referensi Konstanta Fisika -->
+                        <div class="edu-panel p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="text-slate-600 font-bold">Konstanta Fisika Standar:</span>
+                            <div class="flex flex-wrap items-center gap-3 font-mono text-slate-800 font-semibold tabular-nums">
+                                <span class="px-2 py-0.5 rounded bg-white border border-slate-200">μ<sub>0</sub> = 4π × 10<sup>-7</sup> Wb/A·m</span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Mulai -->
+                        <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                            <button id="btn-start-exam" type="submit" class="edu-btn-primary px-5 py-3 text-sm flex-1 flex items-center justify-center gap-2">
+                                <span>Mulai Mengerjakan Ujian</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="App.switchView('leaderboard')" class="edu-btn-secondary px-4 py-3 text-sm flex items-center justify-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-500"></i>
+                                <span>Klasemen Live</span>
+                            </button>
+                        </div>
+
+                        <p class="text-[11px] text-slate-500 leading-relaxed flex items-start gap-1.5">
+                            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0 mt-0.5 text-slate-400"></i>
+                            <span>Dengan memulai ujian, siswa menyetujui pakta integritas akademik: mengerjakan secara mandiri, tidak berpindah jendela aplikasi, dan tidak menggunakan bantuan kecerdasan buatan.</span>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Kanan 5 Kolom: Klasemen & Cakupan Materi -->
+                <div class="lg:col-span-5 space-y-6">
+
+                    <!-- Klasemen Sementara -->
+                    <div class="edu-card p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-sm font-bold text-slate-900">Klasemen Sementara</h2>
+                                <p class="text-xs text-slate-500">5 peserta dengan perolehan skor tertinggi</p>
+                            </div>
+                            <button onclick="SpreadsheetService.sync(true)" class="edu-btn-secondary px-2.5 py-1.5 text-[11px] font-mono flex items-center gap-1.5" title="Muat ulang data dari Google Spreadsheet">
+                                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                                <span>Sync</span>
+                            </button>
+                        </div>
+
+                        <div id="lobby-top5-list" class="space-y-2">
+                            <!-- Diisi oleh JavaScript -->
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 flex items-center justify-end text-xs">
+                            <button onclick="App.switchView('leaderboard')" class="text-blue-800 hover:text-blue-900 font-bold flex items-center gap-1">
+                                <span>Lihat Klasemen Lengkap</span>
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cakupan Materi -->
+                    <div class="edu-card p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Cakupan Materi Evaluasi</h3>
+                            <span id="spec-coverage-badge" class="edu-badge edu-badge-blue font-mono">30 Soal Terkurasi</span>
+                        </div>
+                        <div class="space-y-1.5 text-xs">
+                            <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-700 font-medium">1. Kemagnetan</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-700 font-medium">2. Induksi Elektromagnetik</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+                                <span class="text-slate-700 font-medium">3. Generator & Motor Listrik</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1.5">
+                                <span class="text-slate-700 font-medium">4. Arus Bolak-Balik (AC)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1B. RUANG PENGERJAAN UJIAN (ARENA RESMI) -->
+            <div id="screen-active-exam" class="hidden space-y-5">
+
+                <!-- Bar Status Ujian & Progres Terpadu -->
+                <div class="edu-card overflow-hidden shadow-sm">
+                    <!-- Progress Bar Header -->
+                    <div class="w-full bg-slate-100 h-1.5 overflow-hidden">
+                        <div id="exam-progress-bar" class="bg-gradient-to-r from-blue-700 via-indigo-600 to-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <div class="p-4 flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="px-2.5 py-1 rounded bg-blue-50 border border-blue-200 font-mono text-xs font-bold text-blue-900 tabular-nums" id="exam-hud-class">
+                                XII A • #01
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900" id="exam-hud-name">Nama Siswa</div>
+                                <div class="text-[11px] font-mono text-slate-500" id="exam-hud-ip">Status: Sesi Terverifikasi</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                            <div id="exam-hud-cheat-pill" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs font-mono text-slate-600">
+                                <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span>Fokus:</span>
+                                <span id="exam-hud-cheat-count" class="text-emerald-700 font-bold tabular-nums">0x • JUJUR</span>
+                            </div>
+
+                            <div class="hidden sm:block text-right">
+                                <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Terjawab</div>
+                                <div class="text-sm font-mono font-bold text-slate-900 tabular-nums" id="exam-hud-answered">0 / 30</div>
+                            </div>
+
+                            <div class="flex items-center gap-3 px-3.5 py-1.5 rounded-md bg-slate-50 border border-slate-200">
+                                <i data-lucide="clock" class="w-4 h-4 text-slate-500"></i>
+                                <div>
+                                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold">Sisa Waktu</div>
+                                    <div id="exam-global-timer" class="font-mono text-lg font-bold text-slate-900 tabular-nums">01:30:00</div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="ExamModule.openSubmitModal()" class="edu-btn-primary px-4 py-2 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                <span>Kumpulkan</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Soal & Palet -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                    <!-- Panel Soal -->
+                    <div id="exam-question-panel" class="lg:col-span-8 edu-card p-6 sm:p-8 space-y-5">
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono font-bold text-slate-500 uppercase">Soal</span>
+                                <span id="q-current-number" class="text-xl font-mono font-bold text-blue-900">1</span>
+                                <span id="q-total-count" class="text-xs font-mono text-slate-400">/ 30</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span id="q-topic-badge" class="edu-badge edu-badge-blue font-mono text-[11px]">Topik</span>
+                                <span class="edu-badge font-mono text-[11px] bg-slate-50 text-slate-700">μ<sub>0</sub> = 4π × 10<sup>-7</sup> Wb/A·m</span>
+                                <span id="q-status-badge" class="edu-badge font-mono text-[10px] bg-slate-100 text-slate-600">Belum Dijawab</span>
+                            </div>
+                        </div>
+
+                        <div id="q-stem-text" class="text-sm sm:text-[15px] text-slate-900 leading-relaxed font-medium">
+                            <!-- Teks soal -->
+                        </div>
+
+                        <div id="q-diagram-container" class="hidden flex justify-center py-2 px-3 bg-slate-50/70 rounded-lg border border-slate-200/80">
+                            <!-- Diagram SVG -->
+                        </div>
+
+                        <div id="q-options-container" class="space-y-3 pt-1">
+                            <!-- Opsi jawaban -->
+                        </div>
+
+                        <div class="hidden sm:flex items-center justify-between text-[11px] text-slate-400 font-mono px-0.5 pt-1">
+                            <span>💡 Tekan tombol [A]–[E] pada keyboard untuk memilih opsi (butir PG & PGK)</span>
+                            <span>Tekan [←] / [→] untuk navigasi</span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+                            <button type="button" id="btn-doubt-toggle" onclick="ExamModule.toggleDoubt()" class="edu-btn-secondary px-3.5 py-2 text-xs flex items-center gap-1.5">
+                                <i data-lucide="square" class="w-3.5 h-3.5 text-slate-400"></i>
+                                <span>Tandai Ragu-Ragu</span>
+                            </button>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="btn-prev-question" onclick="ExamModule.navigate(-1)" class="edu-btn-secondary px-4 py-2 text-xs flex items-center gap-1.5">
+                                    <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                                    <span>Sebelumnya</span>
+                                </button>
+                                <button type="button" id="btn-next-question" onclick="ExamModule.navigate(1)" class="edu-btn-primary px-4 py-2 text-xs flex items-center gap-1.5">
+                                    <span>Berikutnya</span>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Palet Navigasi (Grid 5x5) -->
+                    <div class="lg:col-span-4 edu-card p-5 space-y-4 lg:sticky lg:top-20">
+                        <div class="border-b border-slate-200 pb-2.5 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Palet Nomor Soal</h3>
+                            </div>
+                            <span class="edu-badge font-mono text-[10px]">30 Butir</span>
+                        </div>
+
+                        <div id="palette-summary-stats" class="text-[11px] font-mono text-slate-600 flex items-center justify-between px-0.5">
+                            <span>Dijawab: <strong id="pal-stat-answered" class="text-emerald-700">0</strong></span>
+                            <span>Ragu: <strong id="pal-stat-doubt" class="text-amber-700">0</strong></span>
+                            <span>Sisa: <strong id="pal-stat-unanswered" class="text-slate-600">30</strong></span>
+                        </div>
+
+                        <div id="exam-palette-grid" class="grid grid-cols-5 gap-2 pt-1">
+                            <!-- Palet nomor soal 5 x 5 -->
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-200 space-y-2 text-[11px]">
+                            <div class="font-bold text-slate-600 uppercase tracking-wide text-[10px]">Petunjuk Status</div>
+                            <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 rounded bg-emerald-50 border border-emerald-500"></span>
+                                    <span class="text-slate-600">Sudah dijawab</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 rounded bg-amber-50 border border-amber-500"></span>
+                                    <span class="text-slate-600">Ragu-ragu</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 rounded bg-white border border-slate-300"></span>
+                                    <span class="text-slate-600">Belum dijawab</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3.5 h-3.5 rounded border-2 border-blue-800 bg-blue-50"></span>
+                                    <span class="text-slate-800 font-bold">Sedang dibuka</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Referensi Konstanta Fisika Cepat -->
+                        <div class="p-2.5 rounded-lg bg-blue-50/60 border border-blue-100 text-[10px] font-mono text-blue-900 space-y-1">
+                            <div class="font-bold uppercase tracking-wide text-blue-950 flex items-center gap-1">
+                                <i data-lucide="info" class="w-3 h-3 text-blue-600"></i>
+                                <span>Konstanta Standar</span>
+                            </div>
+                            <div class="flex flex-wrap gap-x-2 gap-y-0.5 text-slate-700">
+                                <span>μ<sub>0</sub> = 4π × 10<sup>-7</sup> Wb/A·m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1C. TAMPILAN REVIEW & HASIL -->
+            <div id="screen-review" class="hidden space-y-6">
+
+                <!-- Ringkasan Hasil -->
+                <div class="edu-card p-6 sm:p-8 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-200 pb-5">
+                        <div class="space-y-1">
+                            <span class="edu-badge edu-badge-green">Evaluasi Selesai</span>
+                            <h2 class="text-xl font-bold text-slate-900 pt-1" id="review-student-name">Nama Siswa</h2>
+                            <p class="text-xs text-slate-500 font-mono" id="review-student-meta">Kelas • Absen</p>
+                        </div>
+                        <button type="button" onclick="ExamModule.backToLobbyFromReview()" class="edu-btn-secondary px-4 py-2 text-xs flex items-center gap-1.5 self-start">
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                            <span>Kembali ke Lobi</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="edu-panel p-4 space-y-0.5">
+                            <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Nilai Akademik</div>
+                            <div class="flex items-baseline gap-1">
+                                <span id="review-academic-grade" class="text-2xl font-mono font-bold text-blue-900 tabular-nums">0</span>
+                                <span class="text-xs text-slate-500 font-mono">/ 100</span>
+                            </div>
+                            <span id="review-kkm-status" class="edu-badge font-semibold mt-1">Status KKM</span>
+                        </div>
+
+                        <div class="edu-panel p-4 space-y-0.5">
+                            <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Jawaban Benar</div>
+                            <div id="review-correct-count" class="text-2xl font-mono font-bold text-emerald-700 tabular-nums">0 / 30</div>
+                            <div id="review-correct-total" class="text-[11px] text-slate-500">Dari 30 butir soal</div>
+                        </div>
+
+                        <div class="edu-panel p-4 space-y-0.5">
+                            <div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">Rumus Nilai</div>
+                            <div class="text-sm font-mono font-semibold text-slate-800 mt-1">Benar ÷ 30 × 100</div>
+                            <div class="text-[11px] text-slate-500">Skor murni, tanpa faktor waktu</div>
+                        </div>
+
+                        <div class="edu-panel p-4 space-y-0.5 bg-blue-50 border-blue-200">
+                            <div class="text-[11px] font-semibold text-blue-800 uppercase tracking-wide">Total Skor Akhir</div>
+                            <div id="review-total-score" class="text-2xl font-mono font-bold text-blue-900 tabular-nums">0</div>
+                            <div class="text-[11px] text-slate-600">Durasi: <span id="review-duration-text" class="font-mono font-semibold">0m 0s</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pemberitahuan Pembahasan Dikunci -->
+                <div id="review-locked-notice" class="hidden p-4 rounded-lg bg-amber-50 border border-amber-200">
+                    <div class="flex items-start gap-2.5">
+                        <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div class="space-y-0.5">
+                            <div class="text-sm font-bold text-amber-900 flex items-center gap-1.5">
+                                <span>Kunci Jawaban & Pembahasan Belum Terbuka</span>
+                                <span class="px-2 py-0.2 rounded bg-amber-200/80 text-amber-950 font-mono text-[10px] font-bold">TERKUNCI</span>
+                            </div>
+                            <p class="text-xs text-amber-800 leading-relaxed">
+                                Untuk menjaga integritas dan kerahasiaan evaluasi, <strong>kunci jawaban dan pembahasan butir soal akan otomatis terbuka mulai pukul 16:00 WIB pada hari pelaksanaan PAS (Rabu) dan seterusnya</strong>, setelah seluruh sesi ujian angkatan resmi berakhir. Apabila guru belum menetapkan tanggal pelaksanaan, pembahasan dibuka secara manual oleh guru. Skor dan catatan capaian Anda telah tersimpan aman di atas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Review Soal -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4 text-blue-800"></i>
+                        <span>Pembahasan Lengkap Butir Soal</span>
+                    </h3>
+                    <div id="review-questions-list" class="space-y-4">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAMPILAN 2: ARENA KLASEMEN & GAMIFIKASI KOMPETISI             -->
+        <!-- ============================================================= -->
+        <section id="view-leaderboard" class="hidden space-y-6">
+
+            <!-- Banner: Sesi Ujian Selesai (Tampil saat Guru Tutup Ujian setelah ada pengisian) -->
+            <div id="lb-exam-finished-banner" class="hidden p-4 rounded-xl bg-gradient-to-r from-amber-500/15 via-blue-500/10 to-emerald-500/15 border-2 border-amber-300 shadow-sm flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                    <i data-lucide="trophy" class="w-5 h-5 text-amber-600"></i>
+                </div>
+                <div>
+                    <div class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <span>Sesi Evaluasi Ujian Telah Resmi Berakhir</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300">HASIL FINAL</span>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-0.5">Pengerjaan lembar soal telah resmi ditutup oleh Guru. Di bawah ini adalah hasil rekapitulasi nilai dan peringkat akhir seluruh murid kelas XII A – XII C.</p>
+                </div>
+            </div>
+
+            <!-- 2A. Header Arena & Statistik Angkatan -->
+            <div class="edu-card p-6 sm:p-7 space-y-5 bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white rounded-xl shadow-md border-0 relative overflow-hidden">
+                <div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none text-white">
+                    <i data-lucide="trophy" class="w-64 h-64"></i>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-mono font-semibold text-amber-300">
+                            <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                            <span>ARENA KOMPETISI SAINS SMAN 78</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Klasemen & Hall of Fame Fisika Kemagnetan, Induksi Elektromagnetik & Arus Bolak-Balik</h2>
+                        <p class="text-xs text-slate-300 max-w-xl leading-relaxed">
+                            Peringkat dihitung secara otomatis dari <strong>nilai akademik 0–100 (benar ÷ 30 × 100)</strong>. Seri nilai diurutkan nama A–Z dengan peringkat sama; waktu pengerjaan tidak memengaruhi peringkat.
+                        </p>
+                    </div>
+                    <button onclick="SpreadsheetService.sync(true)" class="self-start sm:self-center px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-mono font-bold flex items-center gap-2 transition text-white shrink-0">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Sync Spreadsheet</span>
+                    </button>
+                </div>
+
+                <!-- 4 Metrik Ringkasan Angkatan (Gaya Frosted Luxury Glass) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2 relative z-10 text-white">
+                    <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md p-4 rounded-xl border border-white/20 shadow-md space-y-1 transition duration-300">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider font-mono">Siswa Berlaga</span>
+                            <div class="w-7 h-7 rounded-lg bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-300">
+                                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <div id="lb-stat-count" class="text-2xl font-mono font-bold text-white tracking-tight tabular-nums">0 Siswa</div>
+                        <div class="text-[10px] text-slate-300 font-mono flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                            <span>Lintas XII A s/d XII C</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md p-4 rounded-xl border border-white/20 shadow-md space-y-1 transition duration-300">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider font-mono">Rerata Nilai</span>
+                            <div class="w-7 h-7 rounded-lg bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300">
+                                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <div id="lb-stat-avg" class="text-2xl font-mono font-bold text-cyan-300 tracking-tight tabular-nums">0.0 / 100</div>
+                        <div class="text-[10px] text-slate-300 font-mono flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            <span>Standar KKM 75.0</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md p-4 rounded-xl border border-white/20 shadow-md space-y-1 transition duration-300">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider font-mono">Skor Tertinggi</span>
+                            <div class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                                <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <div id="lb-stat-top" class="text-2xl font-mono font-bold text-amber-300 tracking-tight tabular-nums">0,0</div>
+                        <div class="text-[10px] text-slate-300 font-mono flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span>Juara #1 Angkatan</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 hover:bg-white/15 backdrop-blur-md p-4 rounded-xl border border-white/20 shadow-md space-y-1 transition duration-300">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider font-mono">Kelulusan KKM</span>
+                            <div class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </div>
+                        <div id="lb-stat-pass" class="text-2xl font-mono font-bold text-emerald-300 tracking-tight tabular-nums">0% (0 Tuntas)</div>
+                        <div class="text-[10px] text-slate-300 font-mono flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <span>Target KKM ≥ 75.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2B. Podium Juara 3 Besar -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                        <i data-lucide="crown" class="w-4 h-4 text-amber-500"></i>
+                        <span id="lb-podium-title">Podium Kehormatan 3 Besar</span>
+                    </h3>
+                    <span class="text-[11px] font-mono text-slate-500">Live Top 3 Competitors</span>
+                </div>
+                <div id="lb-podium-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-2">
+                    <!-- Diisi oleh JavaScript (Juara 2, Juara 1 Emas di tengah, Juara 3) -->
+                </div>
+            </div>
+
+            <!-- 2B-2. Deretan 10 Terbaik Satu Angkatan (Top 10 Hall of Fame) -->
+            <div class="edu-card p-5 space-y-3.5 bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 text-white shadow-xl border border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <h3 class="text-sm font-bold text-white flex items-center gap-2 tracking-wide font-mono">
+                                <i data-lucide="medal" class="w-4 h-4 text-amber-400"></i>
+                                <span>10 TERBAIK SATU ANGKATAN • TOP 10 HALL OF FAME</span>
+                            </h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Daftar kehormatan 10 siswa peraih total skor kompetitif tertinggi lintas seluruh rombel XII A – XII C</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-mono text-[11px] font-bold flex items-center gap-1.5">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
+                            <span>Top 10 Angkatan</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Container Grid 10 Terbaik Angkatan (5 Kolom x 2 Baris) -->
+                <div id="lb-top10-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                    <!-- Diisi oleh JavaScript (10 Kartu Elit) -->
+                </div>
+            </div>
+
+            <!-- 2C. Main Grid: Klasemen Kelas + Tabel Siswa & Analisis Butir -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Kiri 8 Kolom: Papan Rombel + Tabel Peringkat Lengkap -->
+                <div class="lg:col-span-8 space-y-6">
+
+                    <!-- Papan Rombel / Class Cup -->
+                    <div class="edu-card p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                                    <i data-lucide="award" class="w-4 h-4 text-blue-700"></i>
+                                    <span>Piala Rombel • Klasemen Antar-Kelas</span>
+                                </h3>
+                                <p class="text-xs text-slate-500">Kompetisi agregat skor rata-rata rombel belajar XII A – XII C</p>
+                            </div>
+                            <span class="edu-badge edu-badge-blue font-mono text-[10px]">6 Rombel</span>
+                        </div>
+                        <div id="lb-class-battle-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                            <!-- Diisi oleh JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Tabel Klasemen Peringkat Siswa -->
+                    <div class="edu-card overflow-hidden">
+                        <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="text-sm font-bold text-slate-900">Daftar Peringkat Lengkap Seluruh Siswa</h3>
+                                    <span id="lb-table-count-badge" class="edu-badge edu-badge-blue font-mono text-[10px] font-bold">Semua Siswa</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Menampilkan seluruh data murid • Diurutkan dari total skor tertinggi</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="lb-class-filter" onchange="LeaderboardModule.renderFullTable()" class="edu-input px-2.5 py-1.5 text-xs font-medium">
+                                    <option value="ALL">Semua Kelas</option>
+                                    <option value="XII A">XII A</option>
+                                    <option value="XII B">XII B</option>
+                                    <option value="XII C">XII C</option>
+                                </select>
+                                <input type="text" id="lb-search-input" oninput="LeaderboardModule.renderFullTable()" placeholder="Cari nama, kelas, absen..."
+                                    class="edu-input px-3 py-1.5 text-xs w-full sm:w-48 placeholder:text-slate-400">
+                            </div>
+                        </div>
+
+                        <!-- Filter Rombel Cepat untuk Seluruh Murid -->
+                        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono text-slate-500 font-semibold">Tampilkan Per-Kelas:</span>
+                            <div id="lb-class-quick-pills" class="flex flex-wrap items-center gap-1.5">
+                                <!-- Diisi oleh JavaScript (Pills: Semua Kelas, XII A - XII C) -->
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 bg-slate-100/70 text-slate-700 font-mono text-[11px] uppercase tracking-wide">
+                                        <th class="py-3 px-3.5 text-center font-bold">Rank</th>
+                                        <th class="py-3 px-3.5 font-bold">Siswa & Integritas</th>
+                                        <th class="py-3 px-3 text-center font-bold">Kelas</th>
+                                        <th class="py-3 px-3 text-center font-bold">Tier Tokoh</th>
+                                        <th class="py-3 px-3 text-center font-bold">Nilai Quiz</th>
+                                        <th class="py-3 px-3 text-center font-bold">Akurasi</th>
+                                        <th class="py-3 px-3 text-center font-bold">Waktu</th>
+                                        <th class="py-3 px-3.5 text-right font-bold">Total Skor</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lb-table-body" class="divide-y divide-slate-100 tabular-nums">
+                                    <!-- Diisi oleh JavaScript (Seluruh Siswa) -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Ringkasan Footer Papan Peringkat Lengkap -->
+                        <div id="lb-table-footer" class="p-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-4 h-4 text-blue-700"></i>
+                                <span>Total Ditampilkan: <strong id="lb-footer-total-count" class="text-blue-900">0 Siswa</strong></span>
+                            </div>
+                            <span class="text-emerald-700 font-semibold flex items-center gap-1 text-[11px]">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span>Seluruh peringkat siswa di kelas ini ditampilkan lengkap</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan 4 Kolom: Panduan Tier & Analisis Butir Soal -->
+                <div class="lg:col-span-4 space-y-6">
+
+                    <!-- Panduan Tingkatan / Tier Kompetisi -->
+                    <div class="edu-card p-5 space-y-3">
+                        <div class="border-b border-slate-200 pb-2.5">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                                <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-700"></i>
+                                <span>Tingkatan Tier Tokoh Fisika</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500">Gelar kehormatan berdasarkan capaian nilai kuis</p>
+                        </div>
+                        <div class="space-y-2 text-xs font-mono">
+                            <div class="p-2.5 rounded-lg bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200/90 shadow-sm space-y-0.5">
+                                <div class="flex items-center justify-between font-bold">
+                                    <span class="text-purple-900 flex items-center gap-1">⚡ EINSTEIN</span>
+                                    <span class="text-purple-700 text-[11px] font-semibold">Nilai 95 – 100</span>
+                                </div>
+                                <div class="text-[10px] text-purple-700/80 font-sans">Kontribusi fundamental relativitas yang mengubah paradigma fisika modern</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/90 shadow-sm space-y-0.5">
+                                <div class="flex items-center justify-between font-bold">
+                                    <span class="text-emerald-900 flex items-center gap-1">🌊 NEWTON</span>
+                                    <span class="text-emerald-700 text-[11px] font-semibold">Nilai 85 – 94</span>
+                                </div>
+                                <div class="text-[10px] text-emerald-700/80 font-sans">Hukum gerak dan gravitasi universal yang menjadi fondasi mekanika klasik</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-gradient-to-r from-blue-50 to-cyan-50 border border-blue-200/90 shadow-sm space-y-0.5">
+                                <div class="flex items-center justify-between font-bold">
+                                    <span class="text-blue-900 flex items-center gap-1">🌀 MAXWELL (KKM)</span>
+                                    <span class="text-blue-700 text-[11px] font-semibold">Nilai 75 – 84</span>
+                                </div>
+                                <div class="text-[10px] text-blue-700/80 font-sans">Penyatuan listrik dan magnet menjadi teori elektromagnetik tuntas KKM</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200/90 shadow-sm space-y-0.5">
+                                <div class="flex items-center justify-between font-bold">
+                                    <span class="text-amber-900 flex items-center gap-1">⏳ GALILEO</span>
+                                    <span class="text-amber-700 text-[11px] font-semibold">Nilai 60 – 74</span>
+                                </div>
+                                <div class="text-[10px] text-amber-700/80 font-sans">Pelopor metode ilmiah dan kinematika gerak menuju ambang batas KKM</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-gradient-to-r from-slate-50 to-gray-50 border border-slate-200 shadow-sm space-y-0.5">
+                                <div class="flex items-center justify-between font-bold">
+                                    <span class="text-slate-700 flex items-center gap-1">💧 ARCHIMEDES</span>
+                                    <span class="text-slate-500 text-[11px] font-semibold">Nilai &lt; 60</span>
+                                </div>
+                                <div class="text-[10px] text-slate-500 font-sans">Prinsip dasar dengan dominasi konsep dasar</div>
+                            </div>
+                        </div>
+
+                        <!-- Panduan Indikator Integritas Aliran (Anti-Cheat) -->
+                        <div class="pt-3 border-t border-slate-200 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1">
+                                    <i data-lucide="shield-alert" class="w-3 h-3 text-blue-700"></i>
+                                    <span>Integritas Pengerjaan</span>
+                                </span>
+                                <span class="text-[9px] font-mono text-slate-400">Pindah Tab</span>
+                            </div>
+                            <div class="space-y-1 text-[11px] font-mono">
+                                <div class="px-2 py-1 rounded bg-emerald-50/70 border border-emerald-200 text-emerald-900 flex items-center justify-between text-[10px]">
+                                    <span class="font-bold">🛡️ JUJUR</span>
+                                    <span>0x Tab • Purna</span>
+                                </div>
+                                <div class="px-2 py-1 rounded bg-blue-50/70 border border-blue-200 text-blue-900 flex items-center justify-between text-[10px]">
+                                    <span class="font-bold">⚠️ KECURANGAN RINGAN</span>
+                                    <span>1x Tab</span>
+                                </div>
+                                <div class="px-2 py-1 rounded bg-amber-50/70 border border-amber-200 text-amber-900 flex items-center justify-between text-[10px]">
+                                    <span class="font-bold">⚠️ TERINDIKASI KECURANGAN</span>
+                                    <span>2x Tab</span>
+                                </div>
+                                <div class="px-2 py-1 rounded bg-orange-50/70 border border-orange-200 text-orange-900 flex items-center justify-between text-[10px]">
+                                    <span class="font-bold">🚨 CURANG BERAT</span>
+                                    <span>3–4x Tab</span>
+                                </div>
+                                <div class="px-2 py-1 rounded bg-rose-50/70 border border-rose-200 text-rose-900 flex items-center justify-between text-[10px]">
+                                    <span class="font-bold">⛔ CURANG EKSTREM</span>
+                                    <span>≥5x Tab</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analisis Butir Soal (30 Soal) -->
+                    <div class="edu-card p-5 space-y-4">
+                        <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Analisis Butir Soal</h3>
+                                <p id="lb-item-analysis-title" class="text-xs text-slate-500 mt-0.5">Ketuntasan 30 butir (#Q01–#Q30)</p>
+                            </div>
+                            <span class="edu-badge font-mono text-[10px]">30 Butir</span>
+                        </div>
+                        <div id="lb-item-analysis" class="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+                            <!-- Diisi oleh JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAMPILAN 3: PANEL ADMINISTRATOR GURU                          -->
+        <!-- ============================================================= -->
+        <section id="view-sheet" class="hidden space-y-6">
+
+            <!-- 3A. GERBANG AUTENTIKASI GURU -->
+            <div id="teacher-gate-card" class="max-w-lg mx-auto edu-card p-6 sm:p-8 space-y-6">
+                <div class="text-center space-y-2 border-b border-slate-200 pb-5">
+                    <div class="w-14 h-14 rounded-full bg-blue-50 border border-blue-200 text-blue-800 mx-auto flex items-center justify-center">
+                        <i data-lucide="shield-lock" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900">Panel Administrator Guru</h2>
+                    <p class="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
+                        Area khusus pendidik dengan otoritas penuh untuk mengelola sesi evaluasi, membuka kunci perangkat siswa, serta meninjau rekapitulasi nilai.
+                    </p>
+                </div>
+
+                <form id="teacher-gate-form" onsubmit="TeacherAdminModule.handleGateLogin(event)" class="space-y-4">
+                    <div class="space-y-1.5">
+                        <label for="input-gate-pin" class="block text-xs font-bold text-slate-700">
+                            Kode Akses / PIN Guru <span class="text-rose-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <input id="input-gate-pin" type="password" required autocomplete="off" placeholder="Masukkan kode sandi guru"
+                                class="edu-input w-full px-3.5 py-2.5 text-sm font-mono tracking-widest placeholder:tracking-normal placeholder:text-slate-400 pr-10">
+                            <button type="button" onclick="TeacherAdminModule.togglePasswordVisibility('input-gate-pin', 'gate-eye-icon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700">
+                                <i id="gate-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p id="gate-error-msg" class="hidden text-xs text-rose-600 font-semibold"></p>
+                    </div>
+
+                    <button type="submit" class="edu-btn-primary w-full py-2.5 text-sm font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="unlock" class="w-4 h-4"></i>
+                        <span>Masuk Panel Guru</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 3B. RUANG KERJA ADMINISTRATOR -->
+            <div id="teacher-unlocked-workspace" class="hidden space-y-6">
+
+                <!-- Header Panel -->
+                <div class="edu-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-lg bg-blue-800 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-base font-bold text-slate-900">Panel Administrator Utama</h2>
+                                <span class="edu-badge edu-badge-green">Aktif</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Guru Fisika • Kontrol evaluasi kelas XII A–XII C SMAN 78 Jakarta</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center p-1 rounded-lg bg-slate-100 border border-slate-200 gap-0.5 text-xs">
+                            <button id="admin-subtab-btn-ctrl" onclick="TeacherAdminModule.switchSubTab('ctrl')" class="px-3 py-1.5 rounded-md font-bold bg-blue-800 text-white shadow-sm transition">
+                                Kontrol Ujian
+                            </button>
+                            <button id="admin-subtab-btn-students" onclick="TeacherAdminModule.switchSubTab('students')" class="px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+                                <span>Manajemen Siswa</span>
+                                <span id="admin-badge-student-count" class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-bold tabular-nums">0</span>
+                            </button>
+                            <button id="admin-subtab-btn-stats" onclick="TeacherAdminModule.switchSubTab('stats')" class="px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">
+                                Rekap & Butir Soal
+                            </button>
+                            <button id="admin-subtab-btn-config" onclick="TeacherAdminModule.switchSubTab('config')" class="px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 transition">
+                                Integrasi & Sandi
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="TeacherExcelExport.exportToExcel()" class="edu-btn-secondary px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 shadow-sm bg-emerald-50 border-emerald-300 hover:bg-emerald-100" title="Unduh Rekapitulasi Multi-Tab Excel (.xlsx)">
+                                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span>Unduh Excel (Multi-Tab)</span>
+                            </button>
+                            <button type="button" onclick="TeacherAdminModule.printReport()" class="edu-btn-secondary px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 shadow-sm" title="Cetak Rekap / Halaman Panel Guru">
+                                <i data-lucide="printer" class="w-3.5 h-3.5 text-blue-700"></i>
+                                <span>Cetak</span>
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="TeacherAdminModule.logout()" class="edu-btn-secondary px-3 py-1.5 text-xs text-rose-700 hover:bg-rose-50 border-rose-200 flex items-center gap-1.5">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <span>Kunci Panel</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 1: KONTROL UJIAN -->
+                <div id="admin-subtab-content-ctrl" class="space-y-6">
+
+                    <!-- Ringkasan Metrik -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="edu-card p-4 space-y-1">
+                            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
+                                <span>Total Peserta</span>
+                                <i data-lucide="users" class="w-4 h-4"></i>
+                            </div>
+                            <div id="metric-total-students" class="text-2xl font-mono font-bold text-slate-900 tabular-nums">0</div>
+                            <div class="text-[11px] text-slate-500">Dari 6 rombel kelas XII</div>
+                        </div>
+
+                        <div class="edu-card p-4 space-y-1">
+                            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
+                                <span>Rata-Rata Nilai</span>
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                            </div>
+                            <div id="metric-avg-grade" class="text-2xl font-mono font-bold text-emerald-700 tabular-nums">0.0</div>
+                            <div class="text-[11px] text-slate-500">Skala akademik 100</div>
+                        </div>
+
+                        <div class="edu-card p-4 space-y-1">
+                            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
+                                <span>Skor Tertinggi</span>
+                                <i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i>
+                            </div>
+                            <div id="metric-highest-score" class="text-2xl font-mono font-bold text-amber-700 tabular-nums">0</div>
+                            <div id="metric-highest-student" class="text-[11px] text-slate-500 truncate">-</div>
+                        </div>
+
+                        <div class="edu-card p-4 space-y-1">
+                            <div class="flex items-center justify-between text-slate-500 text-xs font-semibold">
+                                <span>Status Ujian</span>
+                                <i data-lucide="power" class="w-4 h-4"></i>
+                            </div>
+                            <div id="metric-exam-status-text" class="text-lg font-mono font-bold text-emerald-700">TERBUKA</div>
+                            <div class="text-[11px] text-slate-500">Akses siswa</div>
+                        </div>
+                    </div>
+
+                    <!-- Saklar & Aksi Cepat -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                        <div class="lg:col-span-6 edu-card p-6 space-y-5">
+                            <div class="border-b border-slate-200 pb-3">
+                                <h3 class="text-sm font-bold text-slate-900">Saklar Akses Evaluasi</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Kontrol status pendaftaran dan pembahasan untuk siswa</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="edu-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="space-y-0.5">
+                                        <div class="text-xs font-bold text-slate-800">Sesi Pendaftaran Ujian</div>
+                                        <div class="text-[11px] text-slate-600 leading-relaxed" id="ctrl-exam-status-desc">Status saat ini: Pendaftaran TERBUKA.</div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" id="btn-toggle-exam-status" onclick="TeacherAdminModule.toggleExamStatus()" class="edu-btn-secondary px-3.5 py-2 text-xs font-semibold shrink-0 text-rose-700 border-rose-200">
+                                            Tutup Pendaftaran
+                                        </button>
+                                        <button type="button" id="btn-reset-schedule" onclick="TeacherAdminModule.resetToAutoSchedule()" class="edu-btn-secondary px-2.5 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 border-blue-200" title="Ikuti Jadwal Otomatis: Rabu 06:30–16:00 WIB">
+                                            ⏰ Auto
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="edu-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="space-y-0.5">
+                                        <div class="text-xs font-bold text-slate-800">Kunci Jawaban & Pembahasan</div>
+                                        <div class="text-[11px] text-slate-600 leading-relaxed" id="ctrl-review-status-desc">Status: DIKUNCI OTOMATIS (dibuka pukul 16:00 WIB pada tanggal pelaksanaan, atau manual oleh guru).</div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" id="btn-toggle-review-status" onclick="TeacherAdminModule.toggleReviewStatus()" class="edu-btn-secondary px-3.5 py-2 text-xs font-semibold shrink-0 text-amber-700 border-amber-200">
+                                            Kunci Pembahasan
+                                        </button>
+                                        <button type="button" id="btn-reset-review-schedule" onclick="TeacherAdminModule.resetReviewToAutoSchedule()" class="edu-btn-secondary px-2.5 py-2 text-xs font-semibold text-blue-700 hover:bg-blue-50 border-blue-200" title="Kembalikan Kunci Jawaban ke Jadwal Otomatis (Terbuka Rabu 16:00 WIB s.d. Minggu 23:59 WIB)">
+                                            ⏰ Auto
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 edu-card p-6 space-y-5">
+                            <div class="border-b border-slate-200 pb-3">
+                                <h3 class="text-sm font-bold text-slate-900">Tindakan Cepat Pengawas</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">Alat bantu penanganan kendala teknis saat ujian</p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <button type="button" onclick="TeacherAdminModule.seedSampleData()" class="edu-btn-secondary px-3 py-2.5 text-xs flex items-center justify-center gap-2">
+                                        <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i>
+                                        <span>+ Data Simulasi</span>
+                                    </button>
+                                </div>
+
+                                <div class="pt-2 border-t border-slate-200">
+                                    <button type="button" onclick="TeacherAdminModule.openResetDataModal()" class="w-full edu-btn-secondary py-2.5 text-xs text-rose-700 hover:bg-rose-50 border-rose-200 flex items-center justify-center gap-2">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        <span>Reset Seluruh Data Lokal</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 2: MANAJEMEN SISWA -->
+                <div id="admin-subtab-content-students" class="hidden space-y-4">
+                    <div class="edu-card overflow-hidden">
+                        <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-sm font-bold text-slate-900">Daftar Peserta Evaluasi</h3>
+                                <span id="admin-table-total-count" class="edu-badge edu-badge-blue font-mono">0 Siswa</span>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <select id="admin-student-class-filter" onchange="TeacherAdminModule.renderStudentManagementTable()" class="edu-input px-2.5 py-1.5 text-xs">
+                                    <option value="ALL">Semua Rombel</option>
+                                    <option value="XII A">XII A</option>
+                                    <option value="XII B">XII B</option>
+                                    <option value="XII C">XII C</option>
+                                </select>
+                                <input type="text" id="admin-student-search" oninput="TeacherAdminModule.renderStudentManagementTable()" placeholder="Cari nama / IP / absen..."
+                                    class="edu-input px-3 py-1.5 text-xs w-full sm:w-52 placeholder:text-slate-400">
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 font-mono text-[11px] uppercase tracking-wide">
+                                        <th class="py-3 px-3 font-bold">No</th>
+                                        <th class="py-3 px-3 font-bold">Nama Siswa</th>
+                                        <th class="py-3 px-3 text-center font-bold">Kelas & Absen</th>
+                                        <th class="py-3 px-3 text-center font-bold">Alamat IP</th>
+                                        <th class="py-3 px-3 text-center font-bold">Nilai (Benar)</th>
+                                        <th class="py-3 px-3 text-right font-bold">Total Skor</th>
+                                        <th class="py-3 px-3 text-center font-bold">Fokus</th>
+                                        <th class="py-3 px-3 text-center font-bold">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-students-table-body" class="divide-y divide-slate-100 tabular-nums">
+                                    <!-- Diisi oleh JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 3: REKAP & ANALISIS -->
+                <div id="admin-subtab-content-stats" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                        <div class="lg:col-span-7 edu-card p-6 space-y-4">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                                <div>
+                                    <h3 class="text-sm font-bold text-slate-900">Rekapitulasi Prestasi Per Kelas</h3>
+                                    <p class="text-xs text-slate-500">Kriteria Ketuntasan Minimal (KKM) Fisika: 75.0</p>
+                                </div>
+                                <button type="button" onclick="TeacherExcelExport.exportToExcel()" class="edu-btn-secondary px-3 py-1.5 text-xs font-mono flex items-center gap-1.5 self-start sm:self-auto bg-emerald-50 border-emerald-300 hover:bg-emerald-100">
+                                    <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                    <span>Unduh Excel (Multi-Tab)</span>
+                                </button>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead>
+                                        <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 font-mono text-[11px] uppercase tracking-wide">
+                                            <th class="py-2.5 px-3 font-bold">Kelas</th>
+                                            <th class="py-2.5 px-3 text-center font-bold">Peserta</th>
+                                            <th class="py-2.5 px-3 text-center font-bold">Rata-Rata</th>
+                                            <th class="py-2.5 px-3 text-center font-bold">Tuntas (≥75)</th>
+                                            <th class="py-2.5 px-3 text-right font-bold">Skor Max</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-class-recap-body" class="divide-y divide-slate-100 tabular-nums">
+                                        <!-- Diisi oleh JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 edu-card p-6 space-y-4">
+                            <div class="border-b border-slate-200 pb-3">
+                                <h3 class="text-sm font-bold text-slate-900">Analisis Butir Soal Tersulit</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">8 butir dengan tingkat ketuntasan terendah</p>
+                            </div>
+                            <div id="admin-diagnostic-hardest-list" class="space-y-2.5 max-h-[480px] overflow-y-auto pr-1">
+                                <!-- Diisi oleh JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TAB 4: INTEGRASI & SANDI -->
+                <div id="admin-subtab-content-config" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                        <div class="lg:col-span-7 edu-card p-6 space-y-5">
+                            <div class="border-b border-slate-200 pb-4 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-bold">Integrasi Google Spreadsheet</span>
+                                    <span id="sheet-id-badge" class="edu-badge font-mono text-[10px]">Belum dikonfigurasi</span>
+                                </div>
+                                <h3 class="text-base font-bold text-slate-900">Sinkronisasi Data Nilai</h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Hasil pengerjaan siswa disimpan pada penyimpanan lokal perangkat dan dapat dikirim otomatis ke baris Google Spreadsheet melalui Google Apps Script.
+                                </p>
+                            </div>
+
+                            <div class="edu-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="space-y-0.5">
+                                    <div class="text-xs font-bold text-slate-800">Tautan Spreadsheet:</div>
+                                    <div id="sheet-url-display" class="text-[11px] font-mono text-slate-500 break-all">
+                                        Belum dikonfigurasi
+                                    </div>
+                                </div>
+                                <a id="sheet-open-link" style="display:none" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="edu-btn-primary px-3.5 py-2 text-xs flex items-center gap-1.5 shrink-0">
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    <span>Buka Sheet</span>
+                                </a>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="input-webhook-url" class="block text-xs font-bold text-slate-700 flex items-center justify-between">
+                                    <span>URL Web App Google Apps Script (Wajib Diisi untuk Ekspor ke Sheets)</span>
+                                    <span id="webhook-status-badge" class="edu-badge edu-badge-amber text-[10px]">Belum Terpasang</span>
+                                </label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input id="input-webhook-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                                        class="edu-input flex-1 px-3 py-2 text-xs font-mono placeholder:text-slate-400">
+                                    <button type="button" onclick="TeacherAdminModule.saveWebhookUrl()" class="edu-btn-primary px-4 py-2 text-xs font-semibold shrink-0">
+                                        Simpan URL
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                                    <span class="text-slate-500">Tautan Apps Script hasil Deploy Web App (berakhiran <code class="font-mono text-slate-700">/exec</code>).</span>
+                                    <button type="button" onclick="TeacherAdminModule.syncAllToSpreadsheet()" class="text-blue-800 hover:text-blue-900 font-bold flex items-center gap-1">
+                                        <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+                                        <span>Kirim Ulang Semua Data Lokal ke Spreadsheet</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2 pt-2 border-t border-slate-200">
+                                <label for="input-admin-token" class="block text-xs font-bold text-slate-700">Token Admin Server (wajib untuk buka/tutup ujian &amp; hapus data)</label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input id="input-admin-token" type="password" autocomplete="off" placeholder="Sama dengan ADMIN_TOKEN di Script Properties"
+                                        class="edu-input flex-1 px-3 py-2 text-xs font-mono placeholder:text-slate-400">
+                                    <button type="button" onclick="TeacherAdminModule.saveAdminToken()" class="edu-btn-secondary px-4 py-2 text-xs font-semibold shrink-0">
+                                        Simpan Token
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-500">Token hanya disimpan di sessionStorage tab ini (hilang saat tab ditutup). Atur di Spreadsheet: menu <code class="font-mono text-slate-700">AAS Fisika XII SMAN 78 &gt; Atur Token Admin</code>.</p>
+                            </div>
+
+                            <div class="space-y-2 pt-2 border-t border-slate-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-800">Kode Google Apps Script</span>
+                                    <button type="button" onclick="TeacherAdminModule.copyAppsScriptCode()" class="edu-btn-secondary px-3 py-1.5 text-xs font-mono flex items-center gap-1.5">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span>Salin Kode</span>
+                                    </button>
+                                </div>
+                                <pre id="apps-script-code" class="edu-panel p-3.5 text-[11px] font-mono text-slate-700 overflow-x-auto leading-relaxed max-h-[300px]">// ==========================================================================
+// KODE GOOGLE APPS SCRIPT AAS FISIKA XII SMAN 78 (EDISI 30 BUTIR SOAL PAS)
+// FITUR UTAMA:
+// 1. Sheet Khusus "Pertanyaan &amp; Kunci Jawaban" (30 soal PAS Fisika XII: PG, PGK, B-S, MJ)
+// 2. Sheet Kelas Terpisah (1 Kelas 1 Sheet: "XII A", "XII B", "XII C")
+// 3. Kolom "Nilai Quiz" (0-100) &amp; Urutan Tabel Rapi Mudah Dibaca
+// 4. Highlight Warna Visual (Hijau Pastel = Tuntas, Merah Muda = Remedial)
+// 5. Anti-Timpa berbasis IDENTITAS (Nama + Kelas + Absen, ternormalisasi). IP bukan kunci.
+//    Nilai DIHITUNG ULANG di server (benar/30 x 100); kiriman di luar jadwal ditolak.
+// 6. LockService Mutex (Perlindungan Tombol Klik Ganda / Double-Click)
+// 7. Container-bound: script ini dipasang di dalam spreadsheet tujuan.
+//    Isi SPREADSHEET_ID hanya bila ingin membuka spreadsheet tertentu.
+// 8. Aksi guru (setExamConfig, clearAllData) wajib ADMIN_TOKEN (Script Property).
+// ==========================================================================
+
+// Kosongkan ("") bila script terikat (bound) ke spreadsheet tujuan.
+// Isi dengan ID spreadsheet bila diperlukan (lihat apps-script/README.md).
+const SPREADSHEET_ID = "";
+
+const TOTAL_QUESTIONS = 30; // Jumlah butir soal PAS
+const KKM = 75;             // Kriteria Ketuntasan Minimal
+const DEFAULT_CLASS = "XII A";
+const CLASSES = ["XII A", "XII B", "XII C"]; // Kelas resmi: ditolak bila di luar daftar ini
+const QUESTION_SHEET_NAME = "Pertanyaan &amp; Kunci Jawaban";
+// Tanggal pelaksanaan PAS (YYYY-MM-DD, Rabu, WIB). Kosong = belum ditetapkan: ujian buka setiap Rabu
+// 06:30–16:00 WIB dan pembahasan TERKUNCI sampai guru membukanya manual. Diisi = ujian hanya pada
+// tanggal itu dan pembahasan terbuka mulai tanggal itu pukul 16:00 WIB. Script Property EXAM_DATE menimpa nilai ini.
+const EXAM_DATE = "";
+const QUEUE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // Kiriman tertunda maksimal 7 hari setelah antre
+
+// Akses spreadsheet: openById bila SPREADSHEET_ID diisi, selain itu spreadsheet aktif (bound)
+function getSpreadsheet_() {
+  return SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+}
+
+// Menu kustom di Google Spreadsheet saat file dibuka oleh guru
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu("AAS Fisika XII SMAN 78")
+    .addItem("⏰ Jadwal Otomatis (Rabu 06:30 s.d. 16:00 WIB)", "manualAutoSchedule")
+    .addSeparator()
+    .addItem("🟢 Paksa Buka Pendaftaran (Manual Override)", "manualOpenExam")
+    .addItem("🔴 Paksa Tutup Pendaftaran (Manual Override)", "manualCloseExam")
+    .addSeparator()
+    .addItem("🔓 Buka Kunci Pembahasan Siswa (Manual)", "manualOpenReview")
+    .addItem("🔒 Kunci Pembahasan Siswa (Manual)", "manualLockReview")
+    .addItem("⏰ Pembahasan Otomatis (Mulai Hari Pelaksanaan 16:00 WIB)", "manualAutoReview")
+    .addSeparator()
+    .addItem("🔑 Atur Token Admin", "manualSetAdminToken")
+    .addItem("Buat / Reset Sheet Bank Soal &amp; Kunci (30 Soal)", "manualInitQuestionBank")
+    .addToUi();
+}
+
+function manualAutoSchedule() {
+  PropertiesService.getScriptProperties().setProperty("EXAM_OVERRIDE", "auto");
+  SpreadsheetApp.getUi().alert("STATUS: Ujian diatur mengikuti JADWAL OTOMATIS (Rabu 06:30 WIB s.d. 16:00 WIB)!");
+}
+
+function manualOpenExam() {
+  PropertiesService.getScriptProperties().setProperty("EXAM_OVERRIDE", "manual_open");
+  SpreadsheetApp.getUi().alert("STATUS: Pendaftaran Ujian DIBUKA MANUAL (Override) untuk seluruh siswa!");
+}
+
+function manualCloseExam() {
+  PropertiesService.getScriptProperties().setProperty("EXAM_OVERRIDE", "manual_closed");
+  SpreadsheetApp.getUi().alert("STATUS: Pendaftaran Ujian DITUTUP MANUAL (Override). Akses pengerjaan dikunci.");
+}
+
+function manualOpenReview() {
+  PropertiesService.getScriptProperties().setProperty("REVIEW_OVERRIDE", "manual_allowed");
+  SpreadsheetApp.getUi().alert("STATUS: Kunci jawaban &amp; pembahasan DIBUKA MANUAL untuk siswa.");
+}
+
+function manualLockReview() {
+  PropertiesService.getScriptProperties().setProperty("REVIEW_OVERRIDE", "manual_locked");
+  SpreadsheetApp.getUi().alert("STATUS: Kunci jawaban &amp; pembahasan DIKUNCI MANUAL. Siswa tidak dapat melihat kunci jawaban.");
+}
+
+function manualAutoReview() {
+  PropertiesService.getScriptProperties().setProperty("REVIEW_OVERRIDE", "auto");
+  SpreadsheetApp.getUi().alert("STATUS: Kunci jawaban mengikuti JADWAL OTOMATIS: terbuka pukul 16:00 WIB pada hari pelaksanaan (EXAM_DATE). Jika EXAM_DATE belum diisi, pembahasan tetap terkunci sampai dibuka manual.");
+}
+
+// Menyetel token admin server (Script Property ADMIN_TOKEN). Wajib untuk setExamConfig &amp; clearAllData.
+function manualSetAdminToken() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt("Atur Token Admin", "Masukkan token admin (minimal 8 karakter). Token yang sama wajib diisi di panel guru (tab Integrasi &amp; Sandi).", ui.ButtonSet.OK_CANCEL);
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  const token = String(res.getResponseText() || "").trim();
+  if (token.length &lt; 8) {
+    ui.alert("Token ditolak: minimal 8 karakter. Token lama tidak diubah.");
+    return;
+  }
+  PropertiesService.getScriptProperties().setProperty("ADMIN_TOKEN", token);
+  ui.alert("Token admin tersimpan. Isi token yang sama di panel guru (tab Integrasi &amp; Sandi).");
+}
+
+function manualInitQuestionBank() {
+  const ss = getSpreadsheet_();
+  ensureQuestionBankSheet(ss);
+  SpreadsheetApp.getUi().alert("Sheet \"" + QUESTION_SHEET_NAME + "\" (" + TOTAL_QUESTIONS + " Soal) berhasil dibuat dan diisi lengkap!");
+}
+
+// Tanggal ujian efektif: Script Property EXAM_DATE (bila diisi) menimpa konstanta EXAM_DATE. '' = belum ditetapkan.
+function examDate_() {
+  const prop = String(PropertiesService.getScriptProperties().getProperty("EXAM_DATE") || "").trim();
+  const v = prop || String(EXAM_DATE || "").trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
+}
+
+// Jadwal Ujian Resmi: hanya hari Rabu 06:30 WIB s.d. 16:00 WIB; bila EXAM_DATE diisi, hanya pada tanggal itu.
+// Parameter `now` opsional (default: waktu sekarang).
+function isWithinExamSchedule(now) {
+  const t = now || new Date();
+  const parts = Utilities.formatDate(t, "Asia/Jakarta", "u,HH,mm").split(",");
+  const day = parseInt(parts[0], 10); // 1 = Sen, 2 = Sel, 3 = Rab, 4 = Kam, 5 = Jum, 6 = Sab, 7 = Min
+  const totalMins = parseInt(parts[1], 10) * 60 + parseInt(parts[2], 10);
+
+  // Rabu saja: &gt;= 06:30 (390m) dan &lt; 16:00 (960m)
+  if (day !== 3 || totalMins &lt; 390 || totalMins &gt;= 960) return false;
+  const examDate = examDate_();
+  return !examDate || Utilities.formatDate(t, "Asia/Jakarta", "yyyy-MM-dd") === examDate;
+}
+
+// Status buka ujian SATU-SUMBER untuk doGet &amp; doPost. Override guru (EXAM_OVERRIDE) menang atas jadwal:
+// manual_open = buka (apa pun harinya), manual_closed = tutup, auto = jadwal Rabu 06:30–16:00 WIB.
+function isExamOpenNow_(now) {
+  const mode = PropertiesService.getScriptProperties().getProperty("EXAM_OVERRIDE") || "auto";
+  if (mode === "manual_open") return true;
+  if (mode === "manual_closed") return false;
+  return isWithinExamSchedule(now);
+}
+
+// Pembahasan &amp; kunci jawaban: TERKUNCI bila EXAM_DATE kosong (hanya dibuka manual guru).
+// Bila EXAM_DATE diisi: terbuka mulai tanggal itu pukul 16:00 WIB dan seterusnya. Parameter `now` opsional (untuk uji).
+function isReviewWindow(now) {
+  const examDate = examDate_();
+  if (!examDate) return false;
+  const t = now || new Date();
+  const dateStr = Utilities.formatDate(t, "Asia/Jakarta", "yyyy-MM-dd");
+  if (dateStr &gt; examDate) return true;
+  if (dateStr &lt; examDate) return false;
+  const parts = Utilities.formatDate(t, "Asia/Jakarta", "u,HH,mm").split(",");
+  return parseInt(parts[1], 10) * 60 + parseInt(parts[2], 10) &gt;= 960; // Tanggal ujian: mulai 16:00
+}
+
+// Kunci identitas siswa = nama + kelas + absen, ternormalisasi (trim, lowercase, spasi ganda -&gt; satu).
+// HARUS SAMA dengan State.identityKeyFor di js/state.js.
+function identityKey_(name, className, absen) {
+  return [
+    String(name || "").trim().replace(/\s+/g, " ").toLowerCase(),
+    String(className || "").trim().toUpperCase(),
+    String(parseInt(absen, 10) || 0)
+  ].join("|||");
+}
+
+// Netralkan sel teks yang diawali = + - @ agar tidak dieksekusi sebagai rumus
+function neutralizeCell_(value) {
+  const s = String(value === undefined || value === null ? "" : value);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+// Kiriman tertunda: queuedAt (ISO) harus jatuh dalam jendela jadwal ujian dan tidak lebih dari 7 hari lalu
+function isQueuedWithinWindow_(d, nowMs) {
+  if (!d.queuedAt) return false;
+  const qMs = Date.parse(String(d.queuedAt));
+  if (isNaN(qMs) || qMs &gt; nowMs || nowMs - qMs &gt; QUEUE_MAX_AGE_MS) return false;
+  return isWithinExamSchedule(new Date(qMs));
+}
+
+// Perbandingan string waktu-konstan (tanpa berhenti di karakter pertama yang beda) untuk token admin
+function constantTimeEquals_(a, b) {
+  const x = String(a);
+  const y = String(b);
+  let diff = x.length ^ y.length;
+  const n = Math.max(x.length, y.length);
+  for (let i = 0; i &lt; n; i++) {
+    diff |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  }
+  return diff === 0;
+}
+
+// Token admin: Script Property ADMIN_TOKEN wajib diset. Mengembalikan pesan error, atau '' bila valid.
+function adminAuthError_(provided) {
+  const expected = String(PropertiesService.getScriptProperties().getProperty("ADMIN_TOKEN") || "");
+  if (!expected) {
+    return "Token admin server belum diatur. Buka menu 'AAS Fisika XII SMAN 78 &gt; 🔑 Atur Token Admin' di Spreadsheet, lalu isi token yang sama di panel guru (tab Integrasi &amp; Sandi).";
+  }
+  if (!constantTimeEquals_(provided === undefined || provided === null ? "" : provided, expected)) {
+    return "Token admin tidak valid.";
+  }
+  return "";
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ==========================================================================
+// FUNGSI UTAMA: MENERIMA DATA HASIL UJIAN DARI WEB AASFISIKAXII
+// ==========================================================================
+function doPost(e) {
+  // 1. Kunci eksekusi untuk mencegah klik ganda (double-click/spamming)
+  const lock = LockService.getScriptLock();
+  const hasLock = lock.tryLock(20000); // Tunggu antrean maksimal 20 detik
+
+  if (!hasLock) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Server sedang sibuk memproses antrean data. Silakan coba kembali."
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  try {
+    const ss = getSpreadsheet_();
+
+    // Pastikan sheet Bank Soal &amp; Kunci Jawaban selalu tersedia
+    ensureQuestionBankSheet(ss);
+
+    // Parse payload data kiriman ujian
+    let d = {};
+    if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) {
+      d = JSON.parse(e.postData.contents);
+    } else {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "error",
+        message: "Tidak ada data payload yang diterima."
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Aksi Pengaturan Sesi Ujian dari Guru (Buka/Tutup Ujian, Kunci Pembahasan) — wajib token admin
+    if (d.action === "setExamConfig") {
+      const authErr = adminAuthError_(d.adminToken);
+      if (authErr) return jsonOut_({ status: "error", message: authErr });
+      const props = PropertiesService.getScriptProperties();
+      if (d.override !== undefined) {
+        props.setProperty("EXAM_OVERRIDE", String(d.override));
+      }
+      if (typeof d.isOpen === "boolean") {
+        props.setProperty("EXAM_OVERRIDE", d.isOpen ? "manual_open" : "manual_closed");
+      }
+      if (d.overrideReview !== undefined) {
+        props.setProperty("REVIEW_OVERRIDE", String(d.overrideReview));
+      }
+      if (typeof d.allowReview === "boolean") {
+        props.setProperty("REVIEW_OVERRIDE", d.allowReview ? "manual_allowed" : "manual_locked");
+      }
+
+      const openStatus = isExamOpenNow_();
+
+      const revOv = props.getProperty("REVIEW_OVERRIDE") || "auto";
+      let reviewStatus = false;
+      if (revOv === "manual_allowed") reviewStatus = true;
+      else if (revOv === "manual_locked") reviewStatus = false;
+      else reviewStatus = isReviewWindow();
+
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "ok",
+        message: "Status ujian &amp; pembahasan berhasil diperbarui di server.",
+        examIsOpen: openStatus,
+        allowReview: reviewStatus
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Aksi Reset/Hapus Seluruh Data Siswa dari Spreadsheet (Keep Header + Bank Soal)
+    if (d.action === "clearAllData") {
+      const authErr = adminAuthError_(d.adminToken);
+      if (authErr) return jsonOut_({ status: "error", message: authErr });
+      const allSheets = ss.getSheets();
+      let clearedSheets = 0;
+      let clearedRows = 0;
+      allSheets.forEach(function(sh) {
+        const sName = sh.getName();
+        // LINDUNGI sheet Bank Soal &amp; Kunci Jawaban — JANGAN dihapus
+        if (sName === QUESTION_SHEET_NAME) return;
+        const lastRow = sh.getLastRow();
+        if (lastRow &gt; 1) {
+          // Hapus semua baris data siswa (baris 2 s/d terakhir), pertahankan baris header (baris 1)
+          sh.deleteRows(2, lastRow - 1);
+          clearedSheets++;
+          clearedRows += (lastRow - 1);
+        }
+      });
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "ok",
+        message: "Seluruh data siswa di spreadsheet berhasil dihapus (" + clearedRows + " baris dari " + clearedSheets + " sheet). Bank Soal &amp; Kunci Jawaban tetap utuh.",
+        clearedSheets: clearedSheets,
+        clearedRows: clearedRows
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Validasi identitas siswa: nama 2–60 karakter, kelas resmi, absen bilangan bulat 1–40
+    const nameClean = String(d.name || "").trim().replace(/\s+/g, " ");
+    const classClean = String(d.className || "").trim();
+    const absenStr = String(d.absen === undefined || d.absen === null ? "" : d.absen).trim();
+    const inputAbsen = parseInt(absenStr, 10);
+    if (!nameClean || !classClean || !/^\d+$/.test(absenStr)) {
+      return jsonOut_({ status: "error", message: "Data identitas siswa (Nama, Kelas, No. Absen) tidak valid atau kosong." });
+    }
+    if (nameClean.length &lt; 2 || nameClean.length &gt; 60) {
+      return jsonOut_({ status: "error", message: "Nama siswa harus 2–60 karakter." });
+    }
+    if (inputAbsen &lt; 1 || inputAbsen &gt; 40) {
+      return jsonOut_({ status: "error", message: "No. absen harus bilangan bulat 1–40." });
+    }
+
+    // 1 KELAS 1 SHEET (XII A, XII B, XII C): kelas di luar daftar ditolak
+    const targetSheetName = classClean;
+    if (CLASSES.indexOf(targetSheetName) === -1) {
+      return jsonOut_({ status: "error", message: "Kelas '" + targetSheetName + "' tidak dikenali. Pilih salah satu: " + CLASSES.join(", ") + "." });
+    }
+
+    // Status buka SAMA dengan doGet (isExamOpenNow_): manual_open diterima, manual_closed &amp; di luar jadwal ditolak,
+    // kecuali kiriman tertunda (queuedAt jatuh dalam jendela jadwal ujian, &lt;= 7 hari)
+    const nowMs = new Date().getTime();
+    if (!isExamOpenNow_() &amp;&amp; !isQueuedWithinWindow_(d, nowMs)) {
+      return jsonOut_({ status: "error", message: "Pengiriman ditolak: ujian sedang tertutup (di luar jadwal Rabu 06:30–16:00 WIB atau ditutup guru). Kiriman tertunda harus memuat queuedAt dalam jadwal ujian." });
+    }
+    let sheet = ss.getSheetByName(targetSheetName);
+
+    // Parse detail jawaban murid
+    let detail = {};
+    try {
+      detail = typeof d.answersJson === "string" ? JSON.parse(d.answersJson) : (d.answersJson || {});
+    } catch(err) {
+      detail = {};
+    }
+
+    // Hitung nomor-nomor soal yang salah dijawab (Q01 s/d Q30)
+    const salahList = [];
+    for (let i = 1; i &lt;= TOTAL_QUESTIONS; i++) {
+      const qId = "Q" + (i &lt; 10 ? "0" + i : i);
+      if (detail[qId] &amp;&amp; detail[qId].isCorrect === false) {
+        salahList.push(qId);
+      }
+    }
+    // Format durasi pengerjaan rapi (Contoh: 35m 10s)
+    const durSec = parseInt(d.durationSec, 10) || 0;
+    const durasiFormatted = Math.floor(durSec / 60) + "m " + (durSec % 60) + "s";
+
+    // Nilai DIHITUNG ULANG di server dari jumlah benar (0–30), abaikan academicGrade/totalScore dari klien.
+    // Nilai Quiz = benar ÷ 30 × 100 (1 desimal), Status KKM (KKM SMAN 78 = 75) dari nilai ulang ini.
+    const correctRaw = parseInt(d.correctCount, 10);
+    const correctCount = Math.min(TOTAL_QUESTIONS, Math.max(0, isNaN(correctRaw) ? 0 : correctRaw));
+    const grade = Math.round((correctCount / TOTAL_QUESTIONS) * 1000) / 10;
+    const statusKKM = grade &gt;= KKM ? "TUNTAS" : "REMEDIAL";
+    const salahCount = TOTAL_QUESTIONS - correctCount;
+    // Nomor salah dari jawaban harus berjumlah 30 − benar; bila tidak cocok, sel ditandai (tidak konsisten)
+    let nomorSalahStr = salahList.length &gt; 0 ? salahList.join(", ") : "Sempurna (0)";
+    if (salahList.length !== salahCount) nomorSalahStr += " (tidak konsisten)";
+    const sw = parseInt(d.tabSwitches, 10) || 0;
+    let tabSwitchStr = "Level 1: JUJUR (0x Tab - Integritas Purna)";
+    if (sw === 1) tabSwitchStr = "Level 2: KECURANGAN RINGAN (1x Tab - Toleransi Ringan)";
+    else if (sw === 2) tabSwitchStr = "Level 3: TERINDIKASI KECURANGAN (2x Tab - Waspada)";
+    else if (sw &gt;= 3 &amp;&amp; sw &lt;= 4) tabSwitchStr = "Level 4: CURANG BERAT (" + sw + "x Tab - Peringatan)";
+    else if (sw &gt;= 5) tabSwitchStr = "Level 5: CURANG EKSTREM (" + sw + "x Tab - Pelanggaran Berat)";
+    if (d.autoSubmitReason === "batas-pelanggaran") tabSwitchStr += " · Kumpul otomatis (batas pelanggaran)";
+    if (d.lockdown === "tanpa-fullscreen") tabSwitchStr += " · Tanpa layar penuh";
+
+    const ipClean = String(d.ip || "").trim();
+
+    // =========================================================================
+    // JIKA TAB KELAS BELUM ADA: BUAT BARU DENGAN URUTAN TABEL YANG RAPI
+    // =========================================================================
+    if (!sheet) {
+      sheet = ss.insertSheet(targetSheetName);
+      sheet.appendRow([
+        "No. Absen",
+        "Nama Lengkap Siswa",
+        "Kelas",
+        "Nilai Quiz",
+        "Status KKM",
+        "Total Skor",
+        "Benar",
+        "Salah",
+        "Nomor Soal Salah",
+        "Waktu Pengerjaan",
+        "Integritas (Fokus Tab)",
+        "Waktu Pengumpulan",
+        "Identitas_Perangkat"
+      ]);
+
+      // Styling Header: Biru Navy Elegan (#1e40af), Font Putih Tebal
+      const headerRange = sheet.getRange(1, 1, 1, 13);
+      headerRange.setFontWeight("bold")
+                 .setBackground("#1e40af")
+                 .setFontColor("#ffffff")
+                 .setFontFamily("Arial")
+                 .setFontSize(10)
+                 .setVerticalAlignment("middle");
+
+      sheet.setRowHeight(1, 35);
+      sheet.setFrozenRows(1);
+    }
+
+    // =========================================================================
+    // ANTI-TIMPA BERBASIS IDENTITAS (NAMA + KELAS + ABSEN, ternormalisasi)
+    // =========================================================================
+    // IP TIDAK dipakai sebagai kunci: satu sekolah berbagi IP NAT, sehingga IP justru
+    // akan menolak siswa lain. Nama yang sama dengan absen berbeda diterima (identitas beda).
+    const dataRange = sheet.getDataRange();
+    const values = dataRange.getValues();
+    const inputKey = identityKey_(nameClean, targetSheetName, inputAbsen);
+    let alreadyExists = false;
+    let existingReason = "";
+
+    for (let i = 1; i &lt; values.length; i++) {
+      if (identityKey_(values[i][1], targetSheetName, values[i][0]) === inputKey) {
+        alreadyExists = true;
+        existingReason = "Jawaban atas nama '" + nameClean + "' (absen #" + inputAbsen + ") sudah ada di baris " + (i + 1) + " (tidak akan ditimpa)";
+        break;
+      }
+    }
+
+    if (alreadyExists) {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "skipped",
+        message: existingReason,
+        sheet: targetSheetName
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Masukkan baris baru
+    sheet.appendRow([
+      inputAbsen,
+      neutralizeCell_(nameClean),
+      classClean,
+      grade,
+      statusKKM,
+      grade,
+      correctCount,
+      salahCount,
+      nomorSalahStr,
+      durasiFormatted,
+      tabSwitchStr,
+      new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+      neutralizeCell_(ipClean)
+    ]);
+
+    const lastRow = sheet.getLastRow();
+    if (lastRow &gt; 1) {
+      sheet.getRange(lastRow, 1).setHorizontalAlignment("center");
+      sheet.getRange(lastRow, 2).setHorizontalAlignment("left").setFontWeight("bold");
+      sheet.getRange(lastRow, 3).setHorizontalAlignment("center");
+      sheet.getRange(lastRow, 4).setHorizontalAlignment("center").setFontWeight("bold").setNumberFormat("0.0");
+      sheet.getRange(lastRow, 5).setHorizontalAlignment("center").setFontWeight("bold");
+      sheet.getRange(lastRow, 6).setHorizontalAlignment("right").setNumberFormat("0.0");
+      sheet.getRange(lastRow, 7, 1, 2).setHorizontalAlignment("center");
+      sheet.getRange(lastRow, 9).setHorizontalAlignment("left");
+      sheet.getRange(lastRow, 10, 1, 4).setHorizontalAlignment("center");
+
+      // Pewarnaan Status KKM
+      const kkmCell = sheet.getRange(lastRow, 5);
+      const quizCell = sheet.getRange(lastRow, 4);
+      if (statusKKM === "TUNTAS") {
+        kkmCell.setBackground("#dcfce7").setFontColor("#15803d").setFontWeight("bold");
+        quizCell.setBackground("#f0fdf4");
+      } else {
+        kkmCell.setBackground("#fee2e2").setFontColor("#b91c1c").setFontWeight("bold");
+        quizCell.setBackground("#fef2f2");
+      }
+      sheet.setRowHeight(lastRow, 28);
+    }
+
+    if (lastRow &gt; 2) {
+      sheet.getRange(2, 1, lastRow - 1, 13).sort({ column: 1, ascending: true });
+    }
+
+    for (let c = 1; c &lt;= 13; c++) {
+      sheet.autoResizeColumn(c);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "ok",
+      message: "Data ujian berhasil disimpan.",
+      sheet: targetSheetName
+    })).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: error.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ==========================================================================
+// FUNGSI PEMBUAT SHEET "Pertanyaan &amp; Kunci Jawaban" (30 SOAL PAS, PG/PGK/B-S/MJ)
+// Kolom "Kunci Jawaban" berisi teks persis dari tabel rekap kunci naskah PAS.
+// ==========================================================================
+function ensureQuestionBankSheet(ss) {
+  let qSheet = ss.getSheetByName(QUESTION_SHEET_NAME);
+  if (!qSheet) {
+    qSheet = ss.insertSheet(QUESTION_SHEET_NAME); // Ditempatkan di tab akhir agar tidak mengganggu pembacaan tab kelas siswa
+  }
+
+  if (qSheet.getLastRow() &lt;= 1) {
+    qSheet.clear();
+
+    const headers = [
+      "No.",
+      "Kode Soal",
+      "Tipe",
+      "Topik / Materi Fisika",
+      "Pertanyaan Soal (ringkas)",
+      "Kunci Jawaban",
+      "Pembahasan &amp; Konsep Fisika"
+    ];
+    qSheet.appendRow(headers);
+
+    const headerRange = qSheet.getRange(1, 1, 1, headers.length);
+    headerRange.setFontWeight("bold")
+               .setBackground("#1e3a8a")
+               .setFontColor("#ffffff")
+               .setFontFamily("Arial")
+               .setFontSize(10)
+               .setVerticalAlignment("middle");
+    qSheet.setRowHeight(1, 35);
+    qSheet.setFrozenRows(1);
+
+    const masterData = [
+  [1, "Q01", "PG", "Medan Magnet Kawat Lurus", "Sebuah stasiun pengisian kendaraan listrik umum (SPKLU) menggunakan kabel penghantar vertikal yang dialiri arus searah 20 A ke arah atas...", "B", "Jawaban: B. B = μ0·I/(2πa) = (4π × 10⁻⁷ × 20)/(2π × 4 × 10⁻²) = 1,0 × 10⁻⁴ T. Dengan kaidah tangan kanan (ibu jari ke atas mengikuti arus), di sebelah timur kabel keempat jari mengarah masuk bidang gambar (ke arah utara)."],
+  [2, "Q02", "PGK", "Medan Magnet Kawat Melingkar &amp; Solenoida", "Teknologi pengisian daya nirkabel (Qi2) memanfaatkan kumparan kawat melingkar datar; berdasarkan prinsip kemagnetan kawat melingkar dan solenoida, pilihlah tiga pernyataan yang benar...", "Pernyataan 2, 3, 4", "Jawaban: Pernyataan 2, 3, dan 4. Medan magnet pusat kawat melingkar Bp = μ0·I·N/(2a) sehingga Bp ∝ N (pernyataan 2 benar, 1 salah). Pada solenoida berinti bahan Bs = μr·μ0·I·N/l sehingga Bs ∝ μr dan Bs ∝ 1/l (pernyataan 3 &amp; 4 benar). Medan di ujung solenoida adalah setengah dari pusatnya (pernyataan 5 salah)."],
+  [3, "Q03", "B-S", "Medan Magnet Toroida", "Dalam pengembangan reaktor fusi (Tokamak), kumparan berbentuk donat yang disebut toroida digunakan untuk mengurung plasma. Tentukan kebenaran pernyataan berikut...", "B – S – B", "Jawaban: Benar – Salah – Benar. Medan magnet terkurung konsentris di dalam rongga toroida (1 benar). B = μ0·I·N/(2πR) berbanding terbalik dengan R (2 salah). Jika N dan R sama-sama dijadikan 2× lipat, besar B tetap (3 benar)."],
+  [4, "Q04", "PG", "Gaya Lorentz pada Kawat Berarus", "Pada pengujian purwarupa peluncur elektromagnetik (railgun), batang penghantar lurus 50 cm dialiri arus 8 A dalam medan magnet homogen 0,4 T...", "B", "Jawaban: B. F = B·I·L·sin 30° = 0,4 × 8 × 0,5 × 0,5 = 0,8 N."],
+  [5, "Q05", "PGK", "Gaya Lorentz pada Muatan (Proton)", "Terapi proton memanfaatkan medan magnet homogen untuk membelokkan berkas proton yang ditembakkan lurus ke kanan. Pilihlah tiga pernyataan yang benar...", "Pernyataan 1, 3, 4", "Jawaban: Pernyataan 1, 3, dan 4. Kaidah tangan kanan untuk muatan positif menghasilkan gaya Lorentz ke atas sehingga lintasan melengkung berlawanan arah jarum jam (1 benar). Gaya Lorentz tegak lurus kecepatan sehingga kelajuan dan energi kinetik tetap (3 benar). R = m·v/(q·B), memperbesar B memperkecil R (4 benar)."],
+  [6, "Q06", "MJ", "Penerapan Gaya Lorentz", "Konsep gaya Lorentz diterapkan pada berbagai perangkat elektronik dan transportasi. Jodohkan peralatan teknologi pada lajur kiri dengan prinsip kerjanya...", "1→C, 2→D, 3→A", "Jawaban: 1 → C, 2 → D, 3 → A. Speaker dinamis menggetarkan membran melalui gaya Lorentz arus AC (C); galvanometer memakai kopel gaya Lorentz yang diimbangi pegas spiral (D); kereta Maglev memakai interaksi elektromagnetik superkonduktor dan kumparan pemandu (A)."],
+  [7, "Q07", "PG", "Fluks Magnetik", "Satelit nano memiliki panel sensor magnetik 200 cm² di medan magnet homogen 5 × 10⁻⁵ T. Setelah bermanuver, sudut antara bidang panel dan garis medan menjadi 30°. Fluks magnetik...", "C", "Jawaban: C. Sudut antara garis normal bidang dan medan magnet θ = 90° − 30° = 60°. Φ = B·A·cos 60° = (5 × 10⁻⁵)(2 × 10⁻²)(0,5) = 5,0 × 10⁻⁷ Wb."],
+  [8, "Q08", "B-S", "Hukum Lenz", "Sistem keamanan pintu rumah pintar menggunakan magnet permanen dan kumparan detektor. Ketika kutub Utara magnet mendekati kumparan, tentukan kebenaran pernyataan berikut...", "B – S – B", "Jawaban: Benar – Salah – Benar. Menurut Hukum Lenz, kumparan membentuk kutub Utara untuk menolak kutub Utara yang mendekat (1 benar). Saat magnet diam, ΔΦ = 0 sehingga arus induksi nol (2 salah). Saat ditarik menjauh dengan cepat, arah arus berbalik dan besarnya lebih kuat (3 benar)."],
+  [9, "Q09", "PG", "GGL Induksi Faraday", "Kumparan uji 200 lilitan dengan luas 50 cm²; induksi magnetik berubah linear dari 0,1 T menjadi 0,6 T dalam 0,02 s. Besar GGL induksi rata-rata...", "C", "Jawaban: C. |ε| = N·A·(ΔB/Δt) = 200 × (50 × 10⁻⁴) × (0,6 − 0,1)/0,02 = 1,0 × 25 = 25 V."],
+  [10, "Q10", "PGK", "Hukum Faraday &amp; Grafik Φ–t", "Kumparan generator mikro 100 lilitan diuji dengan grafik Φ–t (lihat naskah). Pilihlah tiga pernyataan yang benar...", "Pernyataan 1, 3, 4", "Jawaban: Pernyataan 1, 3, dan 4. Selang 0–0,2 s: |ε1| = 100 × (0,04/0,2) = 20 V (1 benar). Selang 0,2–0,5 s: ΔΦ = 0 sehingga ε2 = 0 (2 salah). Selang 0,5–0,6 s: |ε3| = 100 × (0,04/0,1) = 40 V = 2|ε1| dengan polaritas berlawanan karena fluks menurun (3 &amp; 4 benar)."],
+  [11, "Q11", "MJ", "Generator AC &amp; DC", "Generator listrik mengubah energi mekanik menjadi energi listrik. Jodohkan komponen/karakteristik generator pada lajur kiri dengan penjelasan yang tepat pada lajur kanan...", "1→C, 2→A, 3→D", "Jawaban: 1 → C, 2 → A, 3 → D. Cincin luncur mempertahankan keluaran AC (C); komutator/cincin belah menyearahkan arus luar (A); keluaran generator AC berbentuk sinusoidal bolak-balik (D)."],
+  [12, "Q12", "PG", "GGL Maksimum Generator AC", "PLTMH menggunakan generator AC 500 lilitan, luas penampang 0,04 m², medan 0,25 T, dan kecepatan sudut tetap 100 rad/s. GGL induksi maksimum...", "D", "Jawaban: D. εmaks = N·B·A·ω = 500 × 0,25 × 0,04 × 100 = 500 V."],
+  [13, "Q13", "B-S", "Motor Listrik Arus Searah", "Motor listrik arus searah (brushed DC) masih banyak digunakan sebagai aktuator mekanis. Tentukan kebenaran pernyataan berikut...", "B – B – S", "Jawaban: Benar – Benar – Salah. Motor listrik mengubah energi listrik menjadi mekanik melalui kopel gaya Lorentz (1 benar); cincin belah membalik arus kumparan tiap setengah putaran agar torsi tetap searah (2 benar); tanpa cincin belah, kumparan tidak dapat berputar penuh satu arah (3 salah)."],
+  [14, "Q14", "PG", "Transformator", "Adaptor pengisi daya laptop menggunakan transformator step-down dari 220 V menjadi 20 V. Arus sekunder 4,4 A dan efisiensi 80%. Besar kuat arus primer...", "C", "Jawaban: C. η = (Vs·Is)/(Vp·Ip) ⇒ 0,8 = (20 × 4,4)/(220 × Ip) ⇒ Ip = 0,50 A."],
+  [15, "Q15", "PGK", "Rugi-Rugi Daya Transformator", "Pusat data kecerdasan buatan (AI) membutuhkan transformator dengan efisiensi sangat tinggi. Analisislah faktor penyebab rugi-rugi daya dan upaya meminimalkannya; pilihlah tiga pernyataan yang benar...", "Pernyataan 1, 2, 3", "Jawaban: Pernyataan 1, 2, dan 3. Efek Joule (I²R) ditekan dengan kawat berhambatan jenis rendah (1 benar); arus Eddy ditekan dengan inti berlaminasi (2 benar); rugi histeresis ditekan dengan inti feromagnetik lunak (3 benar)."],
+  [16, "Q16", "PG", "Nilai Efektif Tegangan &amp; Arus AC", "Inverter panel surya menghasilkan V(t) = 220√2 sin(100πt) volt, dihubungkan ke pemanas resistif R = 44 Ω. Nilai Vef dan Im...", "B", "Jawaban: B. Vm = 220√2 V sehingga Vef = Vm/√2 = 220 V dan Im = Vm/R = 220√2/44 = 5√2 A."],
+  [17, "Q17", "B-S", "Fase Arus &amp; Tegangan pada R, L, C", "Dalam perancangan rangkaian penapis sinyal (filter) pada perangkat audio dan catu daya AC, tentukan kebenaran pernyataan-pernyataan berikut...", "B – S – B", "Jawaban: Benar – Salah – Benar. Pada resistor murni V dan I sefase (1 benar); pada induktor murni tegangan mendahului arus 90° (2 salah); pada kapasitor murni arus mendahului tegangan 90° (3 benar)."],
+  [18, "Q18", "PG", "Osiloskop: Vpp &amp; Frekuensi", "Siswa mengamati sinyal bolak-balik dengan osiloskop: 2 V/div dan 5 ms/div. Satu gelombang penuh memiliki tinggi 4 kotak dan panjang 4 kotak. Nilai Vpp dan frekuensi...", "C", "Jawaban: C. Vpp = 4 div × 2 V/div = 8 V. T = 4 div × 5 ms/div = 20 ms = 0,02 s, sehingga f = 1/T = 50 Hz."],
+  [19, "Q19", "MJ", "Besaran Arus AC", "Sistem kelistrikan arus bolak-balik melibatkan berbagai besaran fisis. Jodohkan istilah besaran arus AC pada lajur kiri dengan definisi serta satuan SI yang tepat pada lajur kanan...", "1→C, 2→E, 3→A, 4→B", "Jawaban: 1 → C, 2 → E, 3 → A, 4 → B. Impedansi (Z) hambatan total dalam Ω (C); reaktansi induktif (XL) hambatan induktor dalam Ω (E); daya aktif (P) daya berguna dalam W (A); faktor daya (cos φ) rasio daya aktif terhadap daya tampak, tak bersatuan (B)."],
+  [20, "Q20", "PG", "Reaktansi Induktif &amp; Kapasitif", "Rangkaian crossover pasif menggunakan induktor L = 0,2 H dan kapasitor C = 50 μF pada ω = 200 rad/s. Nilai XL dan XC berturut-turut...", "A", "Jawaban: A. XL = ω·L = 200 × 0,2 = 40 Ω; XC = 1/(ω·C) = 1/(200 × 50 × 10⁻⁶) = 100 Ω."],
+  [21, "Q21", "PG", "Impedansi Rangkaian RLC Seri", "Modul rangkaian seri RLC dengan R = 60 Ω, reaktansi induktif XL = 110 Ω, dan reaktansi kapasitif XC = 30 Ω. Besar impedansi total (Z)...", "B", "Jawaban: B. Z = √[R² + (XL − XC)²] = √[60² + (110 − 30)²] = √(3.600 + 6.400) = 100 Ω."],
+  [22, "Q22", "PGK", "Sifat Kelistrikan Rangkaian RLC", "Dalam eksperimen rangkaian seri RLC: R = 30 Ω, XL = 20 Ω, XC = 60 Ω. Analisislah sifat kelistrikan rangkaian dengan memilih tiga pernyataan yang benar...", "Pernyataan 1, 3, 4", "Jawaban: Pernyataan 1, 3, dan 4. Karena XC &gt; XL (60 Ω &gt; 20 Ω), rangkaian bersifat kapasitif dengan arus mendahului tegangan (1 benar, 2 salah). Z = √[30² + (20 − 60)²] = 50 Ω dan cos φ = R/Z = 0,6 (3 benar). Menaikkan frekuensi menaikkan XL dan menurunkan XC hingga XL = XC (4 benar)."],
+  [23, "Q23", "PG", "Arus &amp; Tegangan Efektif RLC", "Rangkaian seri R = 30 Ω, XL = 70 Ω, dan XC = 30 Ω dihubungkan ke sumber Vef = 100 V. Kuat arus efektif (Ief) dan jatuh tegangan efektif pada induktor (VL) berturut-turut...", "D", "Jawaban: D. Z = √[30² + (70 − 30)²] = 50 Ω. Ief = Vef/Z = 100/50 = 2 A, sehingga VL = Ief·XL = 2 × 70 = 140 V."],
+  [24, "Q24", "PGK", "Daya pada Rangkaian AC", "Beban industri dimodelkan sebagai rangkaian RLC seri dengan R = 80 Ω, Z = 100 Ω, dan Vef = 200 V. Analisislah parameter daya dengan memilih tiga pernyataan yang benar...", "Pernyataan 1, 2, 3", "Jawaban: Pernyataan 1, 2, dan 3. cos φ = R/Z = 80/100 = 0,8 (1 benar). Ief = 200/100 = 2 A sehingga daya tampak S = Vef·Ief = 400 VA (2 benar). Daya nyata P = S·cos φ = 400 × 0,8 = 320 W (3 benar)."],
+  [25, "Q25", "B-S", "Diagram Fasor RLC Seri", "Diagram fasor digunakan untuk memvisualisasikan beda sudut fase pada rangkaian seri RLC saat kapasitif (VC &gt; VL). Tentukan kebenaran pernyataan berikut...", "B – B – S", "Jawaban: Benar – Benar – Salah. Fasor VR searah dengan arus I (1 benar). Saat kapasitif (VC &gt; VL), fasor tegangan total V berada di kuadran IV (2 benar). Fasor VL (+90°) dan VC (−90°) berlawanan arah 180° (3 salah)."],
+  [26, "Q26", "MJ", "Pergeseran Fase Komponen AC", "Setiap komponen pasif dalam rangkaian arus bolak-balik menggeser fase arus terhadap tegangannya. Jodohkan komponen pada lajur kiri dengan pergeseran fase (θ) yang tepat pada lajur kanan...", "1→C, 2→A, 3→D", "Jawaban: 1 → C, 2 → A, 3 → D. Resistor murni θ = 0° (C); kapasitor murni arus mendahului tegangan θ = +90° (A); induktor murni arus tertinggal tegangan θ = −90° (D)."],
+  [27, "Q27", "B-S", "Syarat Resonansi RLC Seri", "Fenomena resonansi listrik merupakan fondasi sistem komunikasi nirkabel. Tentukan kebenaran pernyataan berikut terkait syarat-syarat fisis resonansi pada rangkaian seri RLC...", "B – B – S", "Jawaban: Benar – Benar – Salah. Syarat resonansi XL = XC (1 benar); impedansi minimum Z = R sehingga arus maksimum (2 benar); saat resonansi φ = 0° dan cos φ = 1 (3 salah)."],
+  [28, "Q28", "PG", "Frekuensi Resonansi", "Sirkuit penala pada perangkat Internet of Things (IoT) tersusun dari rangkaian seri RLC dengan L = 25 mH dan C = 40 μF. Besar frekuensi resonansi (fr)...", "B", "Jawaban: B. fr = 1/(2π√(L·C)) = 1/(2π√(25 × 10⁻³ × 40 × 10⁻⁶)) = 1/(2π × 10⁻³) = 500/π Hz."],
+  [29, "Q29", "PGK", "Prinsip Tuning LC Resonan", "Gerbang tol nirsentuh (MLFF) dan penerima radio bekerja berdasarkan prinsip tuning menggunakan sirkuit LC resonan. Analisislah prinsip kerja tuning dengan memilih tiga pernyataan yang benar...", "Pernyataan 1, 2, 3", "Jawaban: Pernyataan 1, 2, dan 3. Tuning menyamakan frekuensi alami LC dengan frekuensi pemancar (1 benar) sehingga arus sinyal maksimum (2 benar), sedangkan sinyal pemancar lain teredam impedansi besar (3 benar). Saat resonansi XL = XC ≠ 0 (4 salah) dan memperbesar C menurunkan fr (5 salah)."],
+  [30, "Q30", "PG", "Menentukan Kapasitor pada Resonansi", "Penala sinyal suar darurat memancarkan gelombang pada f = 10⁶/π Hz. Induktor tetap L = 2,5 mH tersedia. Agar beresonansi, kapasitor variabel (C) harus diatur pada nilai...", "C", "Jawaban: C. fr = 1/(2π√(LC)) ⇒ 10⁶/π = 1/(2π√(2,5 × 10⁻³ · C)) ⇒ 10¹² = 1/(4 × 2,5 × 10⁻³ · C) = 1/(10⁻² · C) ⇒ C = 10⁻¹⁰ F = 100 pF."]
+    ];
+
+    const startRow = 2;
+    const numRows = masterData.length;
+    qSheet.getRange(startRow, 1, numRows, headers.length).setValues(masterData);
+
+    qSheet.getRange(startRow, 1, numRows, 1).setHorizontalAlignment("center");
+    qSheet.getRange(startRow, 2, numRows, 1).setHorizontalAlignment("center").setFontWeight("bold");
+    qSheet.getRange(startRow, 3, numRows, 1).setHorizontalAlignment("center");
+    qSheet.getRange(startRow, 4, numRows, 1).setHorizontalAlignment("left");
+    qSheet.getRange(startRow, 5, numRows, 1).setHorizontalAlignment("left").setWrap(true);
+    qSheet.getRange(startRow, 6, numRows, 1).setHorizontalAlignment("center").setFontWeight("bold").setBackground("#f1f5f9").setWrap(true);
+    qSheet.getRange(startRow, 7, numRows, 1).setHorizontalAlignment("left").setWrap(true);
+
+    qSheet.setColumnWidth(1, 45);
+    qSheet.setColumnWidth(2, 85);
+    qSheet.setColumnWidth(3, 60);
+    qSheet.setColumnWidth(4, 200);
+    qSheet.setColumnWidth(5, 380);
+    qSheet.setColumnWidth(6, 180);
+    qSheet.setColumnWidth(7, 420);
+
+    for (let r = startRow; r &lt; startRow + numRows; r++) {
+      if (r % 2 === 0) {
+        qSheet.getRange(r, 1, 1, 5).setBackground("#fafafa");
+        qSheet.getRange(r, 7, 1, 1).setBackground("#fafafa");
+      }
+    }
+  }
+  return qSheet;
+}
+
+function doGet(e) {
+  try {
+    const ss = getSpreadsheet_();
+
+    const props = PropertiesService.getScriptProperties();
+
+    // Terima instruksi kontrol status ujian via GET parameter (bebas kendala CORS peramban)
+    if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action === "setExamConfig") {
+      const authErr = adminAuthError_(e.parameter.adminToken);
+      if (authErr) return jsonOut_({ status: "error", message: authErr });
+      if (e.parameter.override !== undefined) {
+        props.setProperty("EXAM_OVERRIDE", String(e.parameter.override));
+      }
+      if (e.parameter.isOpen !== undefined) {
+        props.setProperty("EXAM_OVERRIDE", e.parameter.isOpen === "true" ? "manual_open" : "manual_closed");
+      }
+      if (e.parameter.overrideReview !== undefined) {
+        props.setProperty("REVIEW_OVERRIDE", String(e.parameter.overrideReview));
+      }
+      if (e.parameter.allowReview !== undefined) {
+        props.setProperty("REVIEW_OVERRIDE", e.parameter.allowReview === "true" ? "manual_allowed" : "manual_locked");
+      }
+    }
+
+    // Aksi Reset/Hapus Seluruh Data Siswa via GET parameter (CORS-friendly)
+    if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action === "clearAllData") {
+      const authErr = adminAuthError_(e.parameter.adminToken);
+      if (authErr) return jsonOut_({ status: "error", message: authErr });
+      const allSheets = ss.getSheets();
+      let clearedSheets = 0;
+      let clearedRows = 0;
+      allSheets.forEach(function(sh) {
+        const sName = sh.getName();
+        if (sName === QUESTION_SHEET_NAME) return;
+        const lastRow = sh.getLastRow();
+        if (lastRow &gt; 1) {
+          sh.deleteRows(2, lastRow - 1);
+          clearedSheets++;
+          clearedRows += (lastRow - 1);
+        }
+      });
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "ok",
+        message: "Seluruh data siswa di spreadsheet berhasil dihapus.",
+        clearedSheets: clearedSheets,
+        clearedRows: clearedRows
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const overrideMode = props.getProperty("EXAM_OVERRIDE") || "auto";
+    const examIsOpen = isExamOpenNow_();
+
+    const reviewOverride = props.getProperty("REVIEW_OVERRIDE") || "auto";
+    let allowReview = false;
+    if (reviewOverride === "manual_allowed") {
+      allowReview = true;
+    } else if (reviewOverride === "manual_locked") {
+      allowReview = false;
+    } else {
+      // Otomatis: pembahasan terbuka pada EXAM_DATE pukul 16:00 WIB dan seterusnya (terkunci bila EXAM_DATE kosong)
+      allowReview = isReviewWindow();
+    }
+
+    // IP perangkat siswa (kolom 13) TIDAK dikirim ke pembaca anonim: hanya bila token admin valid.
+    // Jumlah &amp; urutan kolom tetap (sel kolom 13 dikosongkan), sehingga parser klien tidak berubah.
+    const includeIp = !adminAuthError_(e &amp;&amp; e.parameter ? e.parameter.adminToken : "");
+    const allRows = [];
+    ss.getSheets().forEach(sh =&gt; {
+      if (sh.getName() === QUESTION_SHEET_NAME) return;
+      const vals = sh.getDataRange().getValues();
+      if (vals.length &gt; 1) {
+        for (let i = 1; i &lt; vals.length; i++) {
+          const rowAbsen = parseInt(vals[i][0], 10);
+          const rowName = String(vals[i][1] || "").trim();
+          const rowClass = String(vals[i][2] || "").trim();
+          // Hanya sertakan baris siswa valid (nama ada, kelas ada, absen valid, bukan tester)
+          if (!isNaN(rowAbsen) &amp;&amp; rowName &amp;&amp; rowName.length &gt;= 2 &amp;&amp; !rowName.includes("#NUM!") &amp;&amp; !/tester|penguji/i.test(rowName)) {
+            const row = vals[i].slice();
+            if (!includeIp &amp;&amp; row.length &gt; 12) row[12] = "";
+            allRows.push(row);
+          }
+        }
+      }
+    });
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "active",
+      examIsOpen: examIsOpen,
+      allowReview: allowReview,
+      overrideMode: overrideMode,
+      reviewOverrideMode: reviewOverride,
+      totalSheets: ss.getSheets().length,
+      totalRecords: allRows.length,
+      rows: allRows
+    })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+</pre>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 edu-card p-6 space-y-5">
+                            <div class="border-b border-slate-200 pb-3">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="key" class="w-4 h-4 text-amber-600"></i>
+                                    <h3 class="text-sm font-bold text-slate-900">Perbarui Kode Akses Guru</h3>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Ganti PIN administrator untuk menjaga keamanan sistem</p>
+                            </div>
+
+                            <form id="form-change-teacher-pin" onsubmit="TeacherAdminModule.changePin(event)" class="space-y-4">
+                                <div class="space-y-1.5">
+                                    <label for="input-current-pin" class="block text-xs font-bold text-slate-700">
+                                        PIN Saat Ini <span class="text-rose-600">*</span>
+                                    </label>
+                                    <input id="input-current-pin" type="password" required autocomplete="off" placeholder="Kode sandi lama"
+                                        class="edu-input w-full px-3 py-2 text-xs font-mono placeholder:text-slate-400">
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="input-new-pin" class="block text-xs font-bold text-slate-700">
+                                        PIN Baru (min. 4 karakter) <span class="text-rose-600">*</span>
+                                    </label>
+                                    <input id="input-new-pin" type="password" required minlength="4" maxlength="30" autocomplete="off" placeholder="Contoh: FISIKA78-2026"
+                                        class="edu-input w-full px-3 py-2 text-xs font-mono placeholder:text-slate-400">
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="input-confirm-pin" class="block text-xs font-bold text-slate-700">
+                                        Konfirmasi PIN Baru <span class="text-rose-600">*</span>
+                                    </label>
+                                    <input id="input-confirm-pin" type="password" required minlength="4" maxlength="30" autocomplete="off" placeholder="Ulangi PIN baru"
+                                        class="edu-input w-full px-3 py-2 text-xs font-mono placeholder:text-slate-400">
+                                </div>
+
+                                <p id="change-pin-msg" class="hidden text-xs"></p>
+
+                                <button type="submit" class="edu-btn-primary w-full py-2 text-xs font-bold">
+                                    Simpan PIN Baru
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- FOOTER RESMI                                                      -->
+    <!-- ================================================================= -->
+    <footer class="border-t border-slate-200 bg-white/80 backdrop-blur-sm mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <div class="flex items-center gap-2.5">
+                <img src="assets/logo.svg" alt="AAS Fisika XII Logo" class="w-5 h-5 shrink-0 opacity-80">
+                <span class="font-mono font-bold text-slate-800">AAS Fisika XII SMAN 78 Jakarta</span>
+                <span class="text-slate-300">•</span>
+                <span>Laboratorium Fisika Kurikulum Merdeka</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================================= -->
+    <!-- MODAL: KONFIRMASI PENGUMPULAN UJIAN                               -->
+    <!-- ================================================================= -->
+    <div id="modal-submit-exam" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+        <div class="edu-card max-w-md w-full p-6 space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-blue-50 border border-blue-200 text-blue-800 flex items-center justify-center shrink-0">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-bold text-slate-900">Kumpulkan Lembar Jawaban?</h3>
+                    <p id="modal-submit-summary" class="text-xs text-slate-600 leading-relaxed">
+                        Pastikan seluruh butir soal telah diperiksa dengan teliti sebelum dikumpulkan.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="ExamModule.closeSubmitModal()" class="edu-btn-secondary px-4 py-2 text-xs">
+                    Periksa Kembali
+                </button>
+                <button type="button" onclick="ExamModule.finalizeSubmit()" class="edu-btn-primary px-4 py-2 text-xs font-bold">
+                    Ya, Kumpulkan Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MODAL: LOGIN GURU                                                 -->
+    <!-- ================================================================= -->
+    <div id="modal-teacher-login" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+        <div class="edu-card max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 text-blue-800 flex items-center justify-center">
+                        <i data-lucide="shield-lock" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-900">Login Administrator Guru</h3>
+                </div>
+                <button type="button" onclick="TeacherAdminModule.closeLoginModal()" class="text-slate-400 hover:text-slate-700 p-1 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form id="modal-teacher-form" onsubmit="TeacherAdminModule.handleModalLogin(event)" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="input-modal-pin" class="block text-xs font-bold text-slate-700">
+                        Kode Akses / PIN Guru <span class="text-rose-600">*</span>
+                    </label>
+                    <div class="relative">
+                        <input id="input-modal-pin" type="password" required autocomplete="off" placeholder="Masukkan PIN administrator"
+                            class="edu-input w-full px-3.5 py-2 text-sm font-mono tracking-widest placeholder:tracking-normal placeholder:text-slate-400 pr-10">
+                        <button type="button" onclick="TeacherAdminModule.togglePasswordVisibility('input-modal-pin', 'modal-eye-icon')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700">
+                            <i id="modal-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p id="modal-teacher-error" class="hidden text-xs text-rose-600 font-semibold"></p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="TeacherAdminModule.closeLoginModal()" class="edu-btn-secondary px-3.5 py-2 text-xs">
+                        Batal
+                    </button>
+                    <button type="submit" class="edu-btn-primary px-4 py-2 text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="key" class="w-3.5 h-3.5"></i>
+                        <span>Masuk</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MODAL: KONFIRMASI RESET DATA                                      -->
+    <!-- ================================================================= -->
+    <div id="modal-confirm-reset" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+        <div class="edu-card max-w-md w-full p-6 space-y-4 border-rose-200">
+            <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-full bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-bold text-slate-900">Hapus Seluruh Data Lokal?</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Tindakan ini akan menghapus seluruh riwayat pengerjaan siswa dan kunci IP dari peramban ini.
+                    </p>
+                </div>
+            </div>
+
+            <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+                <strong>Catatan:</strong> Data yang telah terkirim ke Google Spreadsheet tidak akan terhapus. Hanya rekapitulasi lokal perangkat ini yang dibersihkan.
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="TeacherAdminModule.closeResetDataModal()" class="edu-btn-secondary px-3.5 py-2 text-xs">
+                    Batal
+                </button>
+                <button type="button" onclick="TeacherAdminModule.confirmResetAllData()" class="px-4 py-2 text-xs font-bold rounded-md bg-rose-600 hover:bg-rose-700 text-white transition">
+                    Ya, Bersihkan Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- NOTIFIKASI TOAST                                                  -->
+    <!-- ================================================================= -->
+    <div id="edu-toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 edu-card px-4 py-3 shadow-lg text-xs font-semibold text-slate-800 max-w-sm">
+        <span id="edu-toast-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+        <span id="edu-toast-text">Notifikasi</span>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- MUAT MODUL JAVASCRIPT (Cache-Busting Versi 1.1.0)                 -->
+    <!-- ================================================================= -->
+    <script src="js/config.js?v=1.1.0"></script>
+    <script src="js/data/diagrams.js?v=1.1.0"></script>
+    <script src="js/data/questions.js?v=1.1.0"></script>
+    <script src="js/state.js?v=1.1.0"></script>
+    <script src="js/utils/helpers.js?v=1.1.0"></script>
+    <script src="js/modules/spreadsheet.js?v=1.1.0"></script>
+    <script src="js/modules/exam.js?v=1.1.0"></script>
+    <script src="js/modules/leaderboard.js?v=1.1.0"></script>
+    <script src="js/modules/teacherExcelExport.js?v=1.1.0"></script>
+    <script src="js/modules/teacherAdmin.js?v=1.1.0"></script>
+    <script src="js/app.js?v=1.1.0"></script>
+</body>
+</html>

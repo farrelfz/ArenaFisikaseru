@@ -1,0 +1,25 @@
+{
+  "name": "aasfisika12-arena",
+  "version": "1.1.0",
+  "description": "PAS Fisika XII SMAN 78 Jakarta: Kemagnetan, Induksi Elektromagnetik & Arus Bolak-Balik",
+  "private": true,
+  "keywords": [
+    "fisika",
+    "kemagnetan",
+    "induksi-elektromagnetik",
+    "arus-bolak-balik",
+    "evaluasi",
+    "pendidikan",
+    "sman78"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "serve": "npx --yes serve . -l 8080",
+    "test": "node scripts/verify-questions.js && node scripts/test_simulations.js && node apps-script/test-code-gs.cjs && node scripts/test_lockdown.js",
+    "check": "node --check js/app.js && node --check js/config.js && node --check js/state.js && node --check js/utils/helpers.js && node --check js/data/diagrams.js && node --check js/data/questions.js && node --check js/modules/exam.js && node --check js/modules/leaderboard.js && node --check js/modules/spreadsheet.js && node --check js/modules/teacherAdmin.js && node --check js/modules/teacherExcelExport.js && node --check scripts/simulate_students.js && node --check scripts/test_simulations.js && node --check scripts/verify-questions.js && node --check apps-script/test-code-gs.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

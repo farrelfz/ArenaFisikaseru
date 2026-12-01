@@ -27,6 +27,8 @@
             --vector-soft: rgba(139, 92, 246, 0.16);
             --challenge: #06b6d4;
             --challenge-soft: rgba(6, 182, 212, 0.16);
+            --aas: #f59e0b;
+            --aas-soft: rgba(245, 158, 11, 0.16);
         }
 
         * { box-sizing: border-box; }
@@ -147,6 +149,7 @@
         .card--hydro::after { background: radial-gradient(28rem 14rem at 20% 0%, var(--hydro-soft), transparent 70%); }
         .card--vector::after { background: radial-gradient(28rem 14rem at 20% 0%, var(--vector-soft), transparent 70%); }
         .card--challenge::after { background: radial-gradient(28rem 14rem at 20% 0%, var(--challenge-soft), transparent 70%); }
+        .card--aas::after { background: radial-gradient(28rem 14rem at 20% 0%, var(--aas-soft), transparent 70%); }
 
         .card:hover,
         .card:focus-visible {
@@ -161,6 +164,7 @@
         .card--hydro:hover, .card--hydro:focus-visible { border-color: rgba(59, 130, 246, 0.55); }
         .card--vector:hover, .card--vector:focus-visible { border-color: rgba(139, 92, 246, 0.55); }
         .card--challenge:hover, .card--challenge:focus-visible { border-color: rgba(6, 182, 212, 0.55); }
+        .card--aas:hover, .card--aas:focus-visible { border-color: rgba(245, 158, 11, 0.55); }
 
         .card__top {
             display: flex;
@@ -233,6 +237,7 @@
         .card--hydro .cta { color: #93c5fd; }
         .card--vector .cta { color: #c4b5fd; }
         .card--challenge .cta { color: #67e8f9; }
+        .card--aas .cta { color: #fcd34d; }
 
         .cta svg { width: 15px; height: 15px; transition: transform 200ms ease; }
         .card:hover .cta svg { transform: translateX(4px); }
@@ -262,7 +267,7 @@
         <p class="eyebrow">SMAN 78 Jakarta · Fisika</p>
         <h1>Arena<span>FisikaSeru</span></h1>
         <p class="lede">
-            Tiga arena evaluasi kompetitif fisika dalam satu tempat. Pilih medan
+            Empat arena evaluasi kompetitif fisika dalam satu tempat. Pilih medan
             pertandinganmu — masing-masing punya soal terkurasi, bonus kecepatan,
             dan klasemen real-time.
         </p>
@@ -338,6 +343,30 @@
                 </div>
                 <span class="cta">
                     Masuk Hydro Challenge
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </a>
+
+            <a class="card card--aas" href="AASFisikaXII/">
+                <div class="card__top">
+                    <span class="card__logo"><img src="AASFisikaXII/assets/logo.svg" alt="" width="28" height="28"></span>
+                    <div>
+                        <h2 class="card__name">AAS Fisika XII</h2>
+                        <p class="card__topic">Kemagnetan, Induksi EM &amp; Arus AC</p>
+                    </div>
+                </div>
+                <p class="card__desc">
+                    Arena PAS Fisika Kelas XII: medan magnet, induksi elektromagnetik, dan
+                    arus bolak-balik. 30 soal (PG, PGK, B-S, dan menjodohkan), pembahasan
+                    lengkap, dan klasemen real-time.
+                </p>
+                <div class="tags">
+                    <span class="tag">Kelas XII A–XII C</span>
+                    <span class="tag">30 Soal</span>
+                    <span class="tag">Induksi EM</span>
+                </div>
+                <span class="cta">
+                    Masuk AAS Fisika XII
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </span>
             </a>

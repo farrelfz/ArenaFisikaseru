@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="AAS Fisika XII SMAN 78 Logo">
+  <defs>
+    <!-- Latar perisai (sama dengan keluarga arena) -->
+    <linearGradient id="shieldGrad" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="60%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Perisai -->
+  <path d="M24 3 L42 9 V22 C42 33 34.5 41 24 45 C13.5 41 6 33 6 22 V9 Z" fill="url(#shieldGrad)" stroke="#93c5fd" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Garis medan magnet (dari kutub ke kutub) -->
+  <path d="M15 30 C10 22 14 12 24 12 C34 12 38 22 33 30" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="2.2 1.8" stroke-linecap="round" opacity="0.85"/>
+  <path d="M18 30 C15 24 18 17 24 17 C30 17 33 24 30 30" stroke="#fcd34d" stroke-width="1.1" stroke-dasharray="2 1.6" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Magnet tapal kuda -->
+  <path d="M17.5 36 V28 A6.5 6.5 0 0 1 30.5 28 V36" stroke="#e2e8f0" stroke-width="4.2" stroke-linecap="butt"/>
+  <rect x="15.4" y="33" width="4.2" height="4.4" fill="#ef4444"/>
+  <rect x="28.4" y="33" width="4.2" height="4.4" fill="#3b82f6"/>
+  <text x="17.5" y="36.4" font-family="Arial, sans-serif" font-size="3.4" font-weight="700" fill="#ffffff" text-anchor="middle">U</text>
+  <text x="30.5" y="36.4" font-family="Arial, sans-serif" font-size="3.4" font-weight="700" fill="#ffffff" text-anchor="middle">S</text>
+</svg>

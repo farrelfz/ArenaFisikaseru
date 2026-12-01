@@ -7,6 +7,7 @@ terbit sebagai situs statis GitHub Pages.
 |---|---|---|---|
 | **HydroArena** | Fluida Statis & Dinamis | XI A – XI F | https://farrelfz.github.io/ArenaFisikaseru/HydroArena/ |
 | **VectorArena** | Vektor & Kinematika Gerak Vertikal | X A – X K | https://farrelfz.github.io/ArenaFisikaseru/VectorArena/ |
+| **AAS Fisika XII** | Kemagnetan, Induksi EM & Arus AC | XII A – XII C | https://farrelfz.github.io/ArenaFisikaseru/AASFisikaXII/ |
 
 Landing page: https://farrelfz.github.io/ArenaFisikaseru/
 
@@ -24,6 +25,9 @@ ArenaFisikaseru/
 │   ├── index.html
 │   ├── css/ js/ assets/ docs/ scripts/
 │   └── simulated_10_students.json · simulated_25_students.json
+├── AASFisikaXII/               # aplikasi arena PAS (Kelas XII, kemagnetan & induksi)
+│   ├── index.html · apps-script/ · js/ · scripts/ · docs/
+│   └── package.json            # npm run check && npm test
 └── VectorArena/                # aplikasi arena 2 (Kelas X, vektor)
     ├── index.html
     ├── apps-script/
