@@ -1,0 +1,24 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # Kode dan data aplikasi harus selalu diambil ulang agar ujian tidak memakai JS basi.
+    <FilesMatch "\.(html|js|css|json|xml|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # Aset statis boleh di-cache sehari.
+    <FilesMatch "\.(svg|png|jpe?g|webp|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>
+
+# Tolak akses dotfile (kecuali .well-known).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)\.(?!well-known/)" - [F]
+</IfModule>

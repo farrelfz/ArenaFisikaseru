@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena FisikaSeru — AAS Fisika SMAN 78 Jakarta</title>
+    <meta name="description" content="Arena FisikaSeru: arena evaluasi Fisika AAS SMAN 78 Jakarta. AAS Fisika XII (Kemagnetan, Induksi EM & Arus AC) dan AAS Fisika XI.">
+    <meta name="theme-color" content="#06070d">
+    <link rel="icon" type="image/svg+xml" href="aas-fisika-xii/assets/logo.svg">
+    <link rel="canonical" href="https://arena.fisikaseru.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arena.fisikaseru.com/">
+    <meta property="og:title" content="Arena FisikaSeru — AAS Fisika SMAN 78 Jakarta">
+    <meta property="og:description" content="Arena evaluasi Fisika AAS SMAN 78 Jakarta: AAS Fisika XII dan AAS Fisika XI.">
+
+    <script>
+        // Folder ini juga ikut terbit di GitHub Pages; alihkan ke alamat kanonik.
+        if (location.hostname === 'farrelfz.github.io') {
+            location.replace('https://arena.fisikaseru.com/');
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg: #06070d;
+            --surface: rgba(255, 255, 255, 0.035);
+            --border: rgba(255, 255, 255, 0.09);
+            --text: #eef1f8;
+            --muted: #8b93a7;
+            --aas: #f59e0b;
+            --aas-soft: rgba(245, 158, 11, 0.16);
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body { height: 100%; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(60rem 40rem at 12% 8%, var(--aas-soft), transparent 65%),
+                radial-gradient(30rem 25rem at 50% 50%, rgba(255, 255, 255, 0.03), transparent 70%);
+        }
+
+        a { color: inherit; }
+
+        .wrap {
+            width: min(72rem, 100% - 2rem);
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 0.6rem;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            margin: 0 auto;
+            max-width: 40rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        main {
+            flex: 1;
+            padding: 1.5rem 0 3rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.6rem;
+            border: 1px solid var(--border);
+            border-radius: 1.1rem;
+            background: var(--surface);
+            text-decoration: none;
+            color: inherit;
+            isolation: isolate;
+            overflow: hidden;
+            transition: transform 220ms cubic-bezier(.2,.7,.3,1), border-color 220ms ease, background 220ms ease;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 220ms ease;
+            background: radial-gradient(28rem 14rem at 20% 0%, var(--aas-soft), transparent 70%);
+        }
+
+        .card--aas:hover, .card--aas:focus-visible { border-color: rgba(245, 158, 11, 0.55); }
+
+        a.card:hover,
+        a.card:focus-visible {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.055);
+            outline: none;
+        }
+
+        a.card:hover::after,
+        a.card:focus-visible::after { opacity: 1; }
+
+        .card--muted {
+            opacity: 0.72;
+        }
+
+        .card__top {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .card__logo {
+            display: grid;
+            place-items: center;
+            width: 3rem;
+            height: 3rem;
+            flex: none;
+            border-radius: 0.8rem;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .card__logo img { width: 28px; height: 28px; }
+
+        .card__name {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .card__topic {
+            margin: 0.2rem 0 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .card__desc {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .tag {
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .status {
+            align-self: flex-start;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .status--active {
+            color: #fcd34d;
+            background: var(--aas-soft);
+        }
+
+        .status--soon {
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: auto;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #fcd34d;
+        }
+
+        .cta svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        footer {
+            padding: 1.5rem 0 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.88rem;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--muted);
+        }
+
+        footer a:hover, footer a:focus-visible { border-bottom-style: solid; }
+
+        @media (max-width: 380px) {
+            header { padding-top: 2rem; }
+            .card { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="wrap">
+        <h1>Arena FisikaSeru</h1>
+        <p>Arena evaluasi Fisika AAS SMAN 78 Jakarta. Pilih arena sesuai kelas dan materi yang sedang dipelajari.</p>
+    </header>
+
+    <main class="wrap">
+        <div class="grid">
+            <a class="card card--aas" href="aas-fisika-xii/">
+                <div class="card__top">
+                    <span class="card__logo"><img src="aas-fisika-xii/assets/logo.svg" alt="" width="28" height="28"></span>
+                    <div>
+                        <h2 class="card__name">AAS Fisika XII</h2>
+                        <p class="card__topic">Kemagnetan, Induksi EM &amp; Arus AC</p>
+                    </div>
+                </div>
+                <span class="status status--active">Aktif</span>
+                <p class="card__desc">
+                    Arena PAS Fisika Kelas XII: medan magnet, induksi elektromagnetik, dan
+                    arus bolak-balik. 30 soal (PG, PGK, B-S, dan menjodohkan), pembahasan
+                    lengkap, dan klasemen real-time.
+                </p>
+                <div class="tags">
+                    <span class="tag">Kelas XII A–XII C</span>
+                    <span class="tag">30 Soal</span>
+                    <span class="tag">Induksi EM</span>
+                </div>
+                <span class="cta">
+                    Masuk AAS Fisika XII
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </a>
+
+            <!--
+                AAS Fisika XI belum tersedia: kartu ini bukan tautan dan tidak punya atribut href.
+                Cara mengaktifkan setelah folder AASFisikaXI/ ada: ganti elemen <div> di bawah
+                ini menjadi elemen <a> dengan atribut href yang menunjuk ke folder aas-fisika-xi/,
+                hapus aria-disabled, lalu ubah teks status menjadi "Aktif".
+            -->
+            <div class="card card--aas card--muted" aria-disabled="true">
+                <div class="card__top">
+                    <span class="card__logo"><img src="aas-fisika-xii/assets/logo.svg" alt="" width="28" height="28"></span>
+                    <div>
+                        <h2 class="card__name">AAS Fisika XI</h2>
+                        <p class="card__topic">Materi menyusul</p>
+                    </div>
+                </div>
+                <span class="status status--soon">Segera hadir</span>
+                <p class="card__desc">
+                    Arena untuk kelas XI sedang disiapkan. Materi dan jadwal akan diumumkan
+                    di sini ketika arena sudah bisa dipakai.
+                </p>
+                <div class="tags">
+                    <span class="tag">Kelas XI</span>
+                    <span class="tag">Materi menyusul</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="wrap">
+        <div>
+            <a href="https://fisikaseru.com/">fisikaseru.com</a>
+        </div>
+        <div>
+            Arena lain: <a href="https://farrelfz.github.io/ArenaFisikaseru/">HydroArena &amp; VectorArena</a>
+        </div>
+        <div>SMAN 78 Jakarta</div>
+    </footer>
+</body>
+</html>
